@@ -28,7 +28,7 @@ export const experiences: ExperienceItem[] = [
     duration: "Sep 2024 – Present",
     description: "Conducted technical mentoring sessions to guide peers and students through resume building and interview strategy.",
     achievements: [
-      "Delivered 300+ mentorship sessions helping students and developers improve resumes, prepare for technical interviews, and navigate software engineering careers.",
+      "Mentored 500+ developers through career guidance, resume reviews and technical interview preparation.",
       "Achieved Top 0.1% mentor ranking with a 4.67/5 rating, earning recognition such as People’s Choice and Community Care badges.",
       "Provided personalized guidance on problem-solving frameworks, interview strategy, and confidence-building to improve interview readiness."
     ],
@@ -37,7 +37,7 @@ export const experiences: ExperienceItem[] = [
   },
   {
     company: "Microsoft",
-    position: "Software Engineering Intern",
+    position: "Software Engineering Intern · Azure Edge + Platform",
     duration: "Jun 2025 – Aug 2025",
     description: "Designed and benchmarked container control-plane horizontal scaling Kubernetes controllers in Go.",
     achievements: [
