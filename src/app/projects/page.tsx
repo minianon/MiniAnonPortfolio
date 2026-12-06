@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { projects } from '@/data/projects'
+import { projects, projectGroups, getProjectById } from '@/data/projects'
 import ProjectsListClient from '@/components/ProjectsListClient'
 
 const description = 'AI products and developer tools built by Tushar Bhardwaj (Mini Anon) — Weaave, ShortlistMe, HireLens, MiniLink and more, with live demos and source code.'
@@ -13,5 +13,48 @@ export const metadata: Metadata = {
 }
 
 export default function ProjectsPage() {
-  return <ProjectsListClient projects={projects} />
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Mini Anon projects',
+    description,
+    url: 'https://minianon.in/projects',
+    mainEntity: {
+      '@type': 'ItemList',
+      name: 'Project categories',
+      itemListElement: projectGroups.map((group, groupIndex) => ({
+        '@type': 'ListItem',
+        position: groupIndex + 1,
+        item: {
+          '@type': 'ItemList',
+          name: group.title,
+          description: group.description,
+          numberOfItems: group.ids.length,
+          itemListElement: group.ids.flatMap((id, index) => {
+            const project = getProjectById(id)
+            if (!project) return []
+            return [{
+              '@type': 'ListItem',
+              position: index + 1,
+              item: {
+                '@type': 'CreativeWork',
+                name: project.title,
+                description: project.description,
+                url: `https://minianon.in/projects/${id}`,
+                genre: group.title,
+                image: project.image ? `https://minianon.in${project.image}` : undefined,
+              },
+            }]
+          }),
+        },
+      })),
+    },
+  }
+
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <ProjectsListClient projects={projects} />
+    </>
+  )
 }

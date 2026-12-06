@@ -1,4 +1,4 @@
-import { getProjectById, getAllProjects } from '@/data/projects'
+import { getProjectById, getAllProjects, projectGroups } from '@/data/projects'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import ProjectDetailClient from '@/components/ProjectDetailClient'
@@ -48,6 +48,8 @@ export default async function ProjectPage({ params }: Props) {
     notFound()
   }
   
+  const category = projectGroups.find(group => group.ids.some(projectId => projectId === project.id))?.title
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': project.id === 'revert' || project.status ? 'CreativeWork' : project.id === 'controllersync' ? 'SoftwareSourceCode' : 'SoftwareApplication',
@@ -55,8 +57,9 @@ export default async function ProjectPage({ params }: Props) {
     description: project.longDescription ?? project.description,
     url: `https://minianon.in/projects/${project.id}`,
     image: project.image ? `https://minianon.in${project.image}` : undefined,
-    ...(!project.status && project.id !== 'controllersync' && project.id !== 'revert' ? { applicationCategory: 'WebApplication' } : {}),
-    keywords: project.tags.join(', '),
+    ...(!project.status && project.id !== 'controllersync' && project.id !== 'revert' ? { applicationCategory: category ?? 'WebApplication' } : {}),
+    genre: category,
+    keywords: [category, ...project.tags].filter(Boolean).join(', '),
     sameAs: [project.liveLink, project.githubLink].filter(Boolean),
     author: { '@id': 'https://minianon.in/#person' },
   }
