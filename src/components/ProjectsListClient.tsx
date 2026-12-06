@@ -12,7 +12,15 @@ interface ProjectsListClientProps {
   projects: Project[]
 }
 
+const showcaseIds = new Set<string>(['weaave', 'autopress', 'revert', 'shortlistme', 'hirelens', 'pulseai-prep', 'minilink', 'minimock', 'controllersync'])
+
 export default function ProjectsListClient({ projects }: ProjectsListClientProps) {
+  const groupedProjects = projectGroups.map(group => ({
+    ...group,
+    projects: group.ids.flatMap(id => projects.filter(project => project.id === id)),
+  }))
+  const otherProjects = groupedProjects.flatMap(group => group.projects.filter(project => !showcaseIds.has(project.id)))
+
   return (
     <div className="min-h-screen transition-colors duration-300 relative" style={{ fontFamily: 'var(--font-hk-grotesk)' }}>
       <div className="relative mx-auto max-w-4xl">
@@ -32,7 +40,7 @@ export default function ProjectsListClient({ projects }: ProjectsListClientProps
                       Projects
                     </h1>
                     <p className="text-lg text-neutral-500 dark:text-neutral-400 tracking-wide">
-                      Products, engineering work and experiments.
+                      A selection of products and engineering projects I've built.
                     </p>
                   </div>
                 </div>
@@ -40,15 +48,32 @@ export default function ProjectsListClient({ projects }: ProjectsListClientProps
               
               <div className="sm:px-12 py-2">
                 <div className="px-4">
-                  {projectGroups.map(group => (
+                  {groupedProjects.map(group => {
+                    const featured = group.projects.filter(project => showcaseIds.has(project.id))
+                    if (!featured.length) return null
+                    return (
                     <section key={group.title} className="mb-8">
-                      <h2 className="text-xl font-[family-name:var(--font-instrument-serif)] text-neutral-900 dark:text-neutral-100">{group.title}</h2>
-                      <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1 mb-4">{group.description}</p>
+                      <h2 className="text-xl font-[family-name:var(--font-instrument-serif)] text-neutral-900 dark:text-neutral-100">{group.title === 'Engineering & Experiments' ? 'Engineering' : group.title}</h2>
+                      <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1 mb-4">{group.title === 'Engineering & Experiments' ? 'Systems engineering and distributed infrastructure.' : group.description}</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 group">
-                        {group.ids.flatMap(id => projects.filter(project => project.id === id)).map(project => <MasonryProjectCard key={project.id} project={project} />)}
+                        {featured.map(project => <MasonryProjectCard key={project.id} project={project} />)}
                       </div>
                     </section>
-                  ))}
+                    )
+                  })}
+
+                  {otherProjects.length > 0 && (
+                    <details className="group/other rounded-xl border border-neutral-200 dark:border-white/10 p-4 sm:p-5 mb-8">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-neutral-900 dark:text-neutral-100 [&::-webkit-details-marker]:hidden">
+                        <span className="font-medium">Other projects <span className="ml-1 text-sm font-normal text-neutral-500 dark:text-neutral-400">({otherProjects.length})</span></span>
+                        <span aria-hidden="true" className="text-xl leading-none transition-transform group-open/other:rotate-45">+</span>
+                      </summary>
+                      <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-3 mb-4">More tools, prototypes and experiments.</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 group">
+                        {otherProjects.map(project => <MasonryProjectCard key={project.id} project={project} />)}
+                      </div>
+                    </details>
+                  )}
                   
                   {/* More on GitHub button */}
                   <FadeIn delay={0.5}>
