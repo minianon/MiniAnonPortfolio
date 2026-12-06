@@ -35,10 +35,10 @@ export default function Reachout({
     <div className="sm:px-12 px-4 pb-24 sm:pb-28">
       <div className="text-center sm:text-left w-full">
         <div className="mb-4 sm:mb-6">
-          <h2 className="font-[family-name:var(--font-instrument-serif)] text-lg sm:text-xl mb-2 opacity-20 mt-4 sm:mt-6">
+          <h2 className="font-[family-name:var(--font-instrument-serif)] text-lg sm:text-xl mb-2 text-neutral-800 dark:text-neutral-100 mt-4 sm:mt-6">
             {title}
           </h2>
-          <p className="opacity-20 text-md sm:text-lg mb-3 sm:mb-4">
+          <p className="text-neutral-600 dark:text-neutral-400 text-sm mb-3 sm:mb-4">
            {subtitle}
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function Reachout({
               <a
                 className="touch-manipulation active:opacity-75"
                 href={socialLinks.twitter}
-                aria-label="Twitter"
+                aria-label="X"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -128,7 +128,7 @@ export default function Reachout({
                 <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
                   <FaXTwitter className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
-                    Twitter
+                    X
                   </span>
                 </NeumorphButton>
               </a>
