@@ -1,4 +1,5 @@
 import { projects } from '@/data/projects'
+import { portfolioPages } from '@/data/portfolioPages'
 import { blogs } from '@/data/blogs'
 import { experiences } from '@/data/experience'
 import { achievements, communities, media, offerings, resources, stats } from '@/data/highlights'
@@ -67,6 +68,9 @@ function buildLlmsTxt() {
     '- Mentorship (Topmate): https://topmate.io/tusharbhardwaj',
     '- YouTube: https://www.youtube.com/@minianondev',
     '- All links: https://link.minianon.in/tusharbhardwaj',
+    '',
+    '## More about Mini Anon',
+    ...Object.entries(portfolioPages).map(([slug, page]) => `- [${page.title}](${SITE}/${slug}): ${page.description}`),
     '',
     '## Optional',
     '',
