@@ -17,8 +17,9 @@ const mutedClass = "text-sm text-neutral-600 dark:text-neutral-400"
 const featured = featuredProjectIds.flatMap(id => projects.filter(project => project.id === id))
 
 function QuickLink({ href, title, description }: { href: string; title: string; description: string }) {
+  const external = ['/mentor', '/toolkits', '/newsletter', '/topmate-community'].includes(href)
   return (
-    <Link href={href} className="group flex flex-col gap-1 border-b border-black/10 dark:border-white/10 py-3 no-underline hover:text-neutral-900 dark:hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
+    <Link href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className="group flex flex-col gap-1 border-b border-black/10 dark:border-white/10 py-3 no-underline hover:text-neutral-900 dark:hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
       <span className="flex justify-between gap-2 font-medium text-sm text-black/85 dark:text-white/90">{title}<span aria-hidden="true" className="text-neutral-400">↗</span></span>
       <span className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">{description}</span>
     </Link>
@@ -81,7 +82,7 @@ export default function NewHeroSection() {
             <section id="resources" className={sectionClass}>
               <h2 className={titleClass}>Resources &amp; mentorship</h2>
               <p className={mutedClass}>Free learning material, original digital products and personalized guidance.</p>
-              <div className="mt-3 divide-y-0">
+              <div className="mt-3">
                 <QuickLink title="Free developer resources" description="Interview playbooks, revision notes and career resources." href="/resources" />
                 {offerings.filter(o => o.href === '/mentor' || o.href === '/toolkits').map(o => <QuickLink key={o.href} title={o.title} description={o.description} href={o.href} />)}
 
@@ -99,7 +100,7 @@ export default function NewHeroSection() {
             <section id="connect" className={sectionClass}>
               <h2 className={titleClass}>Connect</h2>
               <p className={mutedClass}>Stay in touch, join the community or explore ways to work together.</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              <div className="mt-3">
                 <QuickLink title="Mini Anon Weekly" description="Free email updates on technology, careers and products." href="/newsletter" />
                 <QuickLink title="Mini Anon Community" description="Free and Pro membership options on Topmate." href="/topmate-community" />
                 <QuickLink title="Collaborations" description="Brand partnerships and business enquiries." href="/media-kit" />
