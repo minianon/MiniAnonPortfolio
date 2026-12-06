@@ -233,6 +233,24 @@ export const getProjectById = (id: string): Project | undefined => {
   return projects.find(project => project.id === id)
 }
 
+const showcaseIds = new Set<string>(['weaave', 'autopress', 'revert', 'shortlistme', 'hirelens', 'pulseai-prep', 'minilink', 'minimock', 'controllersync'])
+
+export const getProjectSections = (availableProjects: Project[] = projects) => {
+  const groupedProjects = projectGroups.map(group => ({
+    ...group,
+    projects: group.ids.flatMap(id => availableProjects.filter(project => project.id === id)),
+  }))
+
+  return {
+    featuredGroups: groupedProjects.map(group => ({
+      ...group,
+      projects: group.projects.filter(project => showcaseIds.has(project.id)),
+    })).filter(group => group.projects.length > 0),
+    otherProjects: groupedProjects.flatMap(group => group.projects.filter(project => !showcaseIds.has(project.id))),
+  }
+}
+
 export const getAllProjects = (): Project[] => {
-  return projectGroups.flatMap(group => group.ids.flatMap(id => projects.filter(project => project.id === id)))
+  const { featuredGroups, otherProjects } = getProjectSections()
+  return [...featuredGroups.flatMap(group => group.projects), ...otherProjects]
 }
