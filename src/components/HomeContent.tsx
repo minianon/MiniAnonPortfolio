@@ -9,7 +9,6 @@ import { projects, featuredProjectIds } from '@/data/projects'
 import { achievements, offerings, testimonials } from '@/data/highlights'
 import { MasonryProjectCard } from './MasonryProjectCard'
 import NeumorphButton from './NeumorphButton'
-import { StatsStrip } from './Highlights'
 
 const titleClass = "text-xl sm:text-2xl font-[family-name:var(--font-instrument-serif)] text-neutral-800 dark:text-neutral-100 mb-3"
 const sectionClass = "px-4 sm:px-12 py-6 sm:py-8"
@@ -47,7 +46,6 @@ export default function NewHeroSection() {
                 <a href="#projects" className="no-underline"><NeumorphButton className="px-4 py-2 text-sm font-medium text-neutral-800 dark:text-white/90">View projects ↓</NeumorphButton></a>
                 <a href="#resources" className="no-underline"><NeumorphButton className="px-4 py-2 text-sm font-medium text-neutral-800 dark:text-white/90">Resources &amp; mentorship ↓</NeumorphButton></a>
               </div>
-              <div className="mt-6"><StatsStrip /></div>
             </section>
             <SectionBorder className="mt-0" />
 
