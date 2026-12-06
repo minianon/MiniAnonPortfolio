@@ -18,7 +18,7 @@ const featured = featuredProjectIds.flatMap(id => projects.filter(project => pro
 
 function QuickLink({ href, title, description }: { href: string; title: string; description: string }) {
   return (
-    <Link href={href} className="group flex flex-col gap-1 rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-900 p-4 no-underline hover:border-black/30 dark:hover:border-white/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
+    <Link href={href} className="group flex flex-col gap-1 border-b border-black/10 dark:border-white/10 py-3 no-underline hover:text-neutral-900 dark:hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
       <span className="flex justify-between gap-2 font-medium text-sm text-black/85 dark:text-white/90">{title}<span aria-hidden="true" className="text-neutral-400">↗</span></span>
       <span className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">{description}</span>
     </Link>
@@ -63,7 +63,6 @@ export default function NewHeroSection() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 flex flex-wrap gap-4 text-sm"><Link href="/resume" className="underline underline-offset-4">Resume</Link><Link href="/uses" className="underline underline-offset-4">Developer setup</Link><Link href="/now" className="underline underline-offset-4">What I’m exploring</Link></div>
             </section>
             <SectionBorder className="mt-0" />
 
@@ -75,8 +74,6 @@ export default function NewHeroSection() {
               </div>
               <div className="mt-5 flex flex-wrap gap-4 text-sm">
                 <Link href="/projects" className="underline underline-offset-4">All projects &amp; case studies →</Link>
-                <Link href="/youtube" className="underline underline-offset-4">Product walkthroughs →</Link>
-                <Link href="/github" className="underline underline-offset-4">GitHub →</Link>
               </div>
             </section>
             <SectionBorder className="mt-0" />
@@ -84,11 +81,12 @@ export default function NewHeroSection() {
             <section id="resources" className={sectionClass}>
               <h2 className={titleClass}>Resources &amp; mentorship</h2>
               <p className={mutedClass}>Free learning material, original digital products and personalized guidance.</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              <div className="mt-3 divide-y-0">
                 <QuickLink title="Free developer resources" description="Interview playbooks, revision notes and career resources." href="/resources" />
                 {offerings.filter(o => o.href === '/mentor' || o.href === '/toolkits').map(o => <QuickLink key={o.href} title={o.title} description={o.description} href={o.href} />)}
-                <QuickLink title="Articles & insights" description="Interview experiences and lessons from software engineering." href="/blogs" />
+
               </div>
+              <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-400">Read my <Link href="/blogs" className="underline underline-offset-4">articles and interview experiences</Link>.</p>
               {testimonials[0] && (
                 <figure className="mt-6 rounded-lg border border-neutral-200 dark:border-neutral-800 p-4 m-0">
                   <blockquote className="text-sm text-neutral-700 dark:text-neutral-300 m-0 not-italic border-0 p-0">“{testimonials[0].quote}”</blockquote>
@@ -105,16 +103,20 @@ export default function NewHeroSection() {
                 <QuickLink title="Mini Anon Weekly" description="Free email updates on technology, careers and products." href="/newsletter" />
                 <QuickLink title="Mini Anon Community" description="Free and Pro membership options on Topmate." href="/topmate-community" />
                 <QuickLink title="Collaborations" description="Brand partnerships and business enquiries." href="/media-kit" />
-                <QuickLink title="Support my work" description="GitHub Sponsors and Buy Me a Chai." href="/sponsors" />
               </div>
-              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                <Link href="/whatsapp" className="underline underline-offset-4">Job alerts on WhatsApp</Link>
-                <Link href="/telegram" className="underline underline-offset-4">Telegram</Link>
-                <Link href="/faq" className="underline underline-offset-4">FAQ</Link>
-                <Link href="/privacy" className="underline underline-offset-4">Privacy</Link>
-              </div>
+
             </section>
           </main>
+          <nav aria-label="More links" className="px-4 sm:px-12 pt-3 pb-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-neutral-600 dark:text-neutral-400">
+            <Link href="/uses" className="hover:underline">Setup</Link>
+            <Link href="/now" className="hover:underline">Now</Link>
+            <Link href="/youtube" className="hover:underline">YouTube</Link>
+            <Link href="/sponsors" className="hover:underline">Support</Link>
+            <Link href="/whatsapp" className="hover:underline">WhatsApp</Link>
+            <Link href="/telegram" className="hover:underline">Telegram</Link>
+            <Link href="/faq" className="hover:underline">FAQ</Link>
+            <Link href="/privacy" className="hover:underline">Privacy</Link>
+          </nav>
           <Reachout title="Elsewhere" subtitle="Find me on these platforms" />
         </div>
       </div>
