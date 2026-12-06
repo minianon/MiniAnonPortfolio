@@ -2,7 +2,6 @@
 
 import { ProjectCard } from '@/components/ProjectCard'
 import { ProjectNavigation } from '@/components/ProjectNavigation'
-import OnekoCat from '@/components/OnekoCat'
 import FadeIn from '@/components/FadeIn'
 import { FadeInUp } from '@/components/ui/PageTransitions'
 import DiagonalPattern from '@/components/DiagonalPattern'
@@ -18,7 +17,6 @@ interface ProjectDetailClientProps {
 export default function ProjectDetailClient({ project, allProjects }: ProjectDetailClientProps) {
   return (
     <div className="min-h-screen transition-colors duration-300 relative" style={{ fontFamily: 'var(--font-hk-grotesk)' }}>
-      <OnekoCat />
       <div className="relative mx-auto max-w-4xl">
         <DiagonalPattern side="left" topOffset="0" />
         <DiagonalPattern side="right" topOffset="0" />

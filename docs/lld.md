@@ -6,7 +6,7 @@ For the big picture see the [High-Level Design](hld.md).
 
 | Path | Role |
 |---|---|
-| `app/page.tsx` | Renders `HomeContent` (exported as `NewHeroSection`) and the `OnekoCat` cursor pet |
+| `app/page.tsx` | Renders `HomeContent` (exported as `NewHeroSection`) |
 | `app/projects`, `app/blogs`, `app/sponsors` | List and detail pages |
 | `app/api/*/route.ts` | Live data endpoints |
 | `app/llms.txt/route.ts` | `text/plain` summary for AI assistants |

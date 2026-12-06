@@ -1,6 +1,5 @@
 'use client'
 
-import OnekoCat from '@/components/OnekoCat'
 import { MasonryProjectCard } from '@/components/MasonryProjectCard'
 import { projectGroups } from '@/data/projects'
 import FadeIn from '@/components/FadeIn'
@@ -16,7 +15,6 @@ interface ProjectsListClientProps {
 export default function ProjectsListClient({ projects }: ProjectsListClientProps) {
   return (
     <div className="min-h-screen transition-colors duration-300 relative" style={{ fontFamily: 'var(--font-hk-grotesk)' }}>
-      <OnekoCat />
       <div className="relative mx-auto max-w-4xl">
         <DiagonalPattern side="left" topOffset="0" />
         <DiagonalPattern side="right" topOffset="0" />
