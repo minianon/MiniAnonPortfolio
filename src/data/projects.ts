@@ -135,7 +135,7 @@ export const projects: Project[] = [
     description: "Customizable link-in-bio pages with click analytics.",
     longDescription: "Create a customizable link-in-bio page with links, profile sections and click analytics.",
     liveLink: "https://link.minianon.in",
-    image: "/images/minilink.png",
+    image: "/images/minilink-2026.png",
     tags: ["TypeScript", "Next.js", "Sleek UI", "Tailwind CSS"]
   },
   {

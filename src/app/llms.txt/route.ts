@@ -1,4 +1,4 @@
-import { getProjectById, projectGroups } from '@/data/projects'
+import { getProjectSections } from '@/data/projects'
 import { portfolioPages } from '@/data/portfolioPages'
 import { blogs } from '@/data/blogs'
 import { experiences } from '@/data/experience'
@@ -11,6 +11,11 @@ const SITE = 'https://minianon.in'
 // /llms.txt — a plain-markdown summary of the site for AI assistants and agents (https://llmstxt.org).
 // Built from the same data files as the site, so it stays in sync automatically.
 function buildLlmsTxt() {
+  const { featuredGroups, otherProjects } = getProjectSections()
+  const groups = [
+    ...featuredGroups.map(group => ({ title: group.title === 'Engineering & Experiments' ? 'Engineering' : group.title, projects: group.projects })),
+    { title: 'Other Projects', projects: otherProjects },
+  ]
   const lines = [
     '# Tushar Bhardwaj (Mini Anon)',
     '',
@@ -26,14 +31,12 @@ function buildLlmsTxt() {
     '',
     '## Projects',
     '',
-    ...projectGroups.flatMap(group => [
+    ...groups.flatMap(group => [
       `### ${group.title}`,
       '',
-      ...group.ids.flatMap(id => {
-        const p = getProjectById(id)
-        if (!p) return []
+      ...group.projects.map(p => {
         const links = [p.liveLink && `[live](${p.liveLink})`, p.githubLink && `[code](${p.githubLink})`].filter(Boolean).join(', ')
-        return [`- [${p.title}](${SITE}/projects/${p.id}): ${p.description}${links ? ` (${links})` : ''}`]
+        return `- [${p.title}](${SITE}/projects/${p.id}): ${p.description}${links ? ` (${links})` : ''}`
       }),
       '',
     ]),
