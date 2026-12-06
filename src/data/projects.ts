@@ -7,7 +7,7 @@ export const projects: Project[] = [
     "description": "Community-first professional networking project.",
     "longDescription": "Revert is a community-first professional networking project inspired by the challenges faced by job seekers. Its focus is professional connection and career discovery.",
     "liveLink": "https://revert.minianon.in",
-    "image": "/revert.svg",
+    "image": "/images/revert-cover.svg",
     "tags": [
       "Professional Networking",
       "Community"
