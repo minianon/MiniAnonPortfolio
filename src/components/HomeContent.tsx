@@ -5,7 +5,7 @@ import ProfileHeader from './ProfileHeader'
 import SectionBorder from './SectionBorder'
 import ExperienceContent from './ExperienceContent'
 import Reachout from './Reachout'
-import { projects } from '@/data/projects'
+import { projects, featuredProjectIds } from '@/data/projects'
 import { achievements, offerings, testimonials } from '@/data/highlights'
 import { MasonryProjectCard } from './MasonryProjectCard'
 import NeumorphButton from './NeumorphButton'
@@ -14,7 +14,7 @@ import { StatsStrip } from './Highlights'
 const titleClass = "text-xl sm:text-2xl font-[family-name:var(--font-instrument-serif)] text-neutral-800 dark:text-neutral-100 mb-3"
 const sectionClass = "px-4 sm:px-12 py-6 sm:py-8"
 const mutedClass = "text-sm text-neutral-600 dark:text-neutral-400"
-const featured = projects.filter(p => ['shortlistme', 'weaave', 'minilink', 'hirelens'].includes(p.id))
+const featured = featuredProjectIds.flatMap(id => projects.filter(project => project.id === id))
 
 function QuickLink({ href, title, description }: { href: string; title: string; description: string }) {
   return (
