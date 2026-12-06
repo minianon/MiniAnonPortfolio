@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider"
 import { ScrollToTop } from "@/components/ui/ScrollAnimations"
 import GradualBlur from "@/components/GradualBlur"
+import GoogleAnalytics from "@/components/GoogleAnalytics"
 
 const hkGrotesk = Hanken_Grotesk({
   weight: ['400'],
@@ -24,7 +25,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL('https://minianon.in'),
   title: 'Tushar Bhardwaj (Mini Anon) | Software Engineer',
-  description: 'Tushar Bhardwaj (Mini Anon) — software engineer, AI builder and ex-Microsoft SWE intern. Products like Weaave and ShortlistMe, free interview playbooks, job-alert communities, and mentorship for 500+ developers.',
+  description: 'Tushar Bhardwaj (Mini Anon), software engineer and former Microsoft intern. Explore software projects, free interview resources, career mentorship, digital toolkits and collaborations.',
   keywords: [
     'Tushar Bhardwaj',
     'Mini Anon',
@@ -131,6 +132,7 @@ export default function RootLayout({
             divCount={5}
           />
           <ScrollToTop />
+          <GoogleAnalytics />
         </ThemeProvider>
        <script
           src="https://cdn.databuddy.cc/databuddy.js"
