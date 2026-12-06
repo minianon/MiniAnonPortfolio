@@ -105,8 +105,8 @@ export const projects: Project[] = [
   {
     id: "shortlistme",
     title: "ShortlistMe",
-    description: "Turn a resume into a customizable portfolio with analytics.",
-    longDescription: "Transform your resume into a stunning, interactive portfolio in seconds. Build, customize, and share a fully-featured portfolio directly from your resume with built-in visitor tracking, SEO meta tags, and premium visual components. Free forever.",
+    description: "Turn a resume into a shareable portfolio with visitor analytics.",
+    longDescription: "Upload a resume, create a shareable portfolio, customize its layout and track visitor engagement.",
     liveLink: "https://shortlistme.site",
     githubLink: "https://github.com/minianon/ShortlistMe",
     image: "/images/shortlistme.png",
@@ -115,8 +115,8 @@ export const projects: Project[] = [
   {
     id: "weaave",
     title: "Weaave",
-    description: "Build and connect AI workflows on a visual canvas.",
-    longDescription: "Weaave is a dynamic node-based canvas for building, connecting, and deploying sophisticated AI workflows. Combine custom prompt chains, LLM nodes, and database triggers visually. Once you see it, you won't go back.",
+    description: "Build visual AI workflows with parallel and background execution.",
+    longDescription: "A node-based canvas for connecting text, media and LLM nodes into AI workflows. Independent branches can run in parallel, with background processing.",
     liveLink: "https://weaave.minianon.in",
     githubLink: "https://github.com/minianon/weaave",
     image: "/images/weaave.jpg",
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     id: "minilink",
     title: "MiniLink",
     description: "Customizable link-in-bio pages with click analytics.",
-    longDescription: "MiniLink is a privacy-focused, ad-free alternative to Linktree. Create your beautiful, custom link-in-bio hub in seconds, loaded with smooth animations and lightning-fast load times. Free forever.",
+    longDescription: "Create a customizable link-in-bio page for projects, writing and social links, with click analytics.",
     liveLink: "https://link.minianon.in",
     image: "/images/minilink.png",
     tags: ["TypeScript", "Next.js", "Sleek UI", "Tailwind CSS"]
@@ -134,8 +134,8 @@ export const projects: Project[] = [
   {
     id: "autopress",
     title: "AutoPress",
-    description: "Autonomous AI Editorial. Real Reporting. Independent Perspectives.",
-    longDescription: "An autonomous AI editorial engine that crawls, parses, structures, and publishes independent news, reporting, and editorial commentary. Runs fully independently using advanced agent swarms.",
+    description: "Automated AI editorial platform for news and reports.",
+    longDescription: "An AI-powered editorial project that tracks news sources and generates articles, briefings and reports.",
     liveLink: "https://press.minianon.in",
     githubLink: "https://github.com/minianon/AutoPress",
     image: "/images/autopress.jpeg",
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     id: "hirelens",
     title: "HireLens",
     description: "AI-assisted resume review and candidate comparison for human reviewers.",
-    longDescription: "A professional recruitment dashboard that leverages LLMs to parse, score, rank, and summarize bulk developer resumes, providing hiring teams with detailed candidate evaluations.",
+    longDescription: "Compare resumes against a job description and review AI-generated summaries, strengths, gaps and suggested fit indicators. The tool supports human review; it does not make hiring decisions.",
     liveLink: "https://lens.minianon.in",
     githubLink: "https://github.com/minianon/HireLens",
     image: "/images/hirelens.png",
@@ -154,8 +154,8 @@ export const projects: Project[] = [
   {
     id: "minimock",
     title: "MiniMock",
-    description: "Instant chat, social media, and AI mockups. No data saved. No watermark. Easy to use.",
-    longDescription: "A canvas-based mockup editor to generate high-fidelity chat, tweet, and social interface images instantly. Easy to customize and export with no watermark and complete client-side data privacy.",
+    description: "Browser-based, watermark-free chat and social mockups.",
+    longDescription: "Create and export customizable chat, social media and AI interface mockups. Rendering happens in the browser, with watermark-free exports.",
     liveLink: "https://mock.minianon.in",
     githubLink: "https://github.com/minianon/MiniMock",
     image: "/images/minianonmock.jpg",
@@ -174,8 +174,8 @@ export const projects: Project[] = [
   {
     id: "pulseai-prep",
     title: "PulseAI Prep",
-    description: "AI-driven interview preparation with mock interviews and feedback",
-    longDescription: "An interactive educational portal providing mock technical and behavioral interviews. Conducts real-time analysis on candidate responses and delivers deep analytical feedback with structured grading.",
+    description: "Voice-based interview practice with AI feedback.",
+    longDescription: "Practice technical and behavioral interviews with a conversational AI assistant, then review feedback on your responses.",
     liveLink: "https://ai-interview-platform-pink.vercel.app/",
     githubLink: "https://github.com/minianon/PulseAI",
     image: "/images/pulse.png",
@@ -216,9 +216,10 @@ export const projects: Project[] = [
 export const featuredProjectIds = ['revert', 'shortlistme', 'minilink', 'weaave', 'controllersync', 'minimock'] as const
 
 export const projectGroups = [
-  { title: 'Products', description: 'Applications and tools for developers, professionals and creators.', ids: ['revert', 'shortlistme', 'minilink', 'weaave', 'minimock', 'hirelens', 'anonvault', 'pulseai-prep', 'minivouch', 'launchhype'] },
-  { title: 'Engineering', description: 'Projects exploring systems, AI orchestration and technical architecture.', ids: ['controllersync', 'recallai', 'autopress'] },
-  { title: 'Experiments', description: 'Prototypes and smaller explorations.', ids: ['spotlight', 'lifeos', 'minirizz', 'anonbeats', 'canvas-editor', 'maze-solver'] },
+  { title: 'AI & Automation', description: 'Visual workflows, AI tools and automation.', ids: ['weaave', 'autopress', 'recallai', 'lifeos'] },
+  { title: 'Career & Professional Development', description: 'Networking, portfolios, resume review and interview practice.', ids: ['revert', 'shortlistme', 'hirelens', 'pulseai-prep'] },
+  { title: 'Creator & Developer Tools', description: 'Practical tools for sharing, creating and organizing work.', ids: ['minilink', 'minimock', 'minivouch', 'launchhype', 'anonvault', 'canvas-editor'] },
+  { title: 'Engineering & Experiments', description: 'Distributed systems, prototypes and smaller builds.', ids: ['controllersync', 'spotlight', 'minirizz', 'anonbeats', 'maze-solver'] },
 ] as const
 
 export const getProjectById = (id: string): Project | undefined => {

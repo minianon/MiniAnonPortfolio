@@ -32,7 +32,7 @@ export default function ProjectsListClient({ projects }: ProjectsListClientProps
                       Projects
                     </h1>
                     <p className="text-lg text-neutral-500 dark:text-neutral-400 tracking-wide">
-                      Products, engineering work and experiments.
+                      Products and experiments, grouped by what they do.
                     </p>
                   </div>
                 </div>
