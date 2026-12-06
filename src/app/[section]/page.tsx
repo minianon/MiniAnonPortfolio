@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { portfolioPages } from '@/data/portfolioPages'
+import PageNavigation from '@/components/Navigation'
 
 type Props = { params: Promise<{ section: string }> }
 export const dynamicParams = false
@@ -19,18 +20,18 @@ export default async function SitePage({ params }: Props) {
   const page = portfolioPages[section]
   if (!page) notFound()
   return (
-    <main className="mx-auto max-w-3xl px-6 py-12 sm:py-20">
-      <Link href="/" className="text-sm text-neutral-500 hover:underline">← Back to portfolio</Link>
-      <h1 className="mt-8 text-4xl sm:text-5xl font-[family-name:var(--font-instrument-serif)]">{page.title}</h1>
+    <main className="mx-auto w-full max-w-[780px] px-6 sm:px-12 py-8 sm:py-12">
+      <PageNavigation />
+      <h1 className="mt-8 text-3xl sm:text-4xl font-[family-name:var(--font-instrument-serif)]">{page.title}</h1>
       <p className="mt-4 text-lg text-neutral-600 dark:text-neutral-300">{page.intro}</p>
       {page.groups.map(group => (
         <section key={group.heading} className="py-6 border-b border-neutral-200 dark:border-neutral-800">
           <h2 className="text-xl font-medium">{group.heading}</h2>
           <p className="mt-2 text-neutral-600 dark:text-neutral-300 leading-relaxed">{group.body}</p>
-          {group.links && <div className="mt-3 flex flex-wrap gap-3">{group.links.map(link => <a key={link.href} href={link.href} className="text-sm underline underline-offset-4 hover:text-blue-600">{link.label} ↗</a>)}</div>}
+          {group.links && <div className="mt-3 flex flex-wrap gap-3">{group.links.map(link => link.href.startsWith("/") ? <Link key={link.href} href={link.href} className="text-sm underline underline-offset-4 hover:text-blue-600">{link.label} ↗</Link> : <a key={link.href} href={link.href} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className="text-sm underline underline-offset-4 hover:text-blue-600">{link.label} ↗</a>)}</div>}
         </section>
       ))}
-      <nav aria-label="Portfolio pages" className="mt-8 flex flex-wrap gap-4 text-sm text-neutral-500">{Object.entries(portfolioPages).filter(([slug]) => slug !== section).map(([slug, item]) => <Link key={slug} href={'/' + slug} className="hover:underline">{item.title}</Link>)}</nav>
+      <Link href="/" className="mt-8 inline-flex text-sm text-neutral-600 dark:text-neutral-300 hover:underline">← Back to portfolio</Link>
     </main>
   )
 }

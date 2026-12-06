@@ -10,7 +10,7 @@ interface CallToActionProps {
 }
 
 export default function CallToAction({
-  profileImage = "/pfp.jpeg",
+  profileImage = "/profile-photo.svg",
   profileAlt = "Tushar Bhardwaj",
   linkText = "Book a Mentoring Session",
   linkUrl = "https://topmate.io/tusharbhardwaj",

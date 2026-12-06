@@ -42,13 +42,15 @@ export const ProjectCard = ({ project, isDetailed = false, allProjects = [] }: P
       <header className="mb-6 sm:mb-8">
         <div className="flex items-start justify-between mb-4 sm:mb-6 gap-3">
           <h1 className="text-xl sm:text-2xl md:text-4xl font-medium flex-1 min-w-0 wrap-break-word">{project.title}</h1>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center flex-wrap justify-end gap-2 shrink-0">
             {project.liveLink && (
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Link 
                     href={project.liveLink} 
-                    target="_blank" 
+                    target="_blank"
+                    aria-label="View live site"
+                    rel="noopener noreferrer" 
                     className="bg-neutral-200 border-2 border-black dark:bg-neutral-800 dark:border-neutral-500 p-1.5 rounded-full hover:opacity-70 touch-manipulation active:opacity-75"
                     style={{ 
                       WebkitTapHighlightColor: 'transparent',
@@ -57,7 +59,7 @@ export const ProjectCard = ({ project, isDetailed = false, allProjects = [] }: P
                       userSelect: 'none'
                     }}
                   >
-                    <FiArrowUpRight className="size-4" />
+                    <span className="flex items-center gap-1 px-1 text-xs"><FiArrowUpRight className="size-3.5" aria-hidden="true" /> Live</span>
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -70,7 +72,9 @@ export const ProjectCard = ({ project, isDetailed = false, allProjects = [] }: P
                 <TooltipTrigger asChild>
                   <Link 
                     href={project.githubLink} 
-                    target="_blank" 
+                    target="_blank"
+                    aria-label="View source code on GitHub"
+                    rel="noopener noreferrer" 
                     className="bg-neutral-200 border-2 border-black dark:bg-neutral-800 dark:border-neutral-500 p-1.5 rounded-full hover:opacity-70 touch-manipulation active:opacity-75"
                     style={{ 
                       WebkitTapHighlightColor: 'transparent',
@@ -79,7 +83,7 @@ export const ProjectCard = ({ project, isDetailed = false, allProjects = [] }: P
                       userSelect: 'none'
                     }}
                   >
-                    <FaGithub className="size-4" />
+                    <span className="flex items-center gap-1 px-1 text-xs"><FaGithub className="size-3.5" aria-hidden="true" /> Code</span>
                   </Link>
                 </TooltipTrigger>
                 <TooltipContent>

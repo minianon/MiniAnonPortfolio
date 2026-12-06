@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { stats } from '@/data/highlights'
 
-export const alt = 'Tushar Bhardwaj — Mini Anon | Software Engineer & AI Builder'
+export const alt = 'Tushar Bhardwaj — Mini Anon | Software Engineer'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -11,9 +11,10 @@ export default async function OpengraphImage() {
   const [serif, sans, photo] = await Promise.all([
     readFile(join(process.cwd(), 'src/app/fonts/InstrumentSerif-Regular.ttf')),
     readFile(join(process.cwd(), 'src/app/fonts/HankenGrotesk-Medium.ttf')),
-    readFile(join(process.cwd(), 'public/pfp.jpeg')),
+    readFile(join(process.cwd(), 'public/profile-photo.svg')),
   ])
-  const photoSrc = `data:image/jpeg;base64,${photo.toString('base64')}`
+  const photoSrc = photo.toString('utf8').match(/data:image\/jpeg;base64,[A-Za-z0-9+/=]+/)?.[0]
+  if (!photoSrc) throw new Error('Profile photo is missing')
 
   return new ImageResponse(
     (
@@ -45,7 +46,7 @@ export default async function OpengraphImage() {
             }}
           >
             <div style={{ width: 10, height: 10, borderRadius: 999, background: '#10b981' }} />
-            Now building Weaave
+            Small steps, every day.
           </div>
         </div>
 
@@ -63,7 +64,7 @@ export default async function OpengraphImage() {
               Tushar Bhardwaj
             </div>
             <div style={{ display: 'flex', marginTop: 14, fontSize: 30, color: '#a1a1aa' }}>
-              Mini Anon · Software Engineer & AI Builder · ex-Microsoft
+              Mini Anon · Software Engineer
             </div>
           </div>
         </div>

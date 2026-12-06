@@ -226,5 +226,5 @@ export const getProjectById = (id: string): Project | undefined => {
 }
 
 export const getAllProjects = (): Project[] => {
-  return projects
+  return projectGroups.flatMap(group => group.ids.flatMap(id => projects.filter(project => project.id === id)))
 }

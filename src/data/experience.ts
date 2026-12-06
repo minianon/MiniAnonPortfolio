@@ -38,7 +38,7 @@ export const experiences: ExperienceItem[] = [
   },
   {
     "company": "Microsoft",
-    "position": "Software Engineering Intern · Azure Edge + Platform",
+    "position": "Software Engineering Intern",
     "duration": "Jun 2025 – Aug 2025",
     "description": "Worked on scalable Kubernetes infrastructure with the Azure Edge + Platform team.",
     "achievements": [

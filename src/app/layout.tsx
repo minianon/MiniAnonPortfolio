@@ -74,7 +74,7 @@ const personJsonLd = {
   name: 'Tushar Bhardwaj',
   alternateName: 'Mini Anon',
   url: 'https://minianon.in',
-  image: 'https://minianon.in/pfp.jpeg',
+  image: 'https://minianon.in/profile-photo.svg',
   jobTitle: 'Software Engineer',
   description: 'Software engineer and AI builder, ex-Microsoft SWE intern. Builds AI products and developer tools, and mentors developers.',
   worksFor: { '@type': 'Organization', name: 'Vitti Capital' },

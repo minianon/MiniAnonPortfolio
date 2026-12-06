@@ -1,6 +1,7 @@
 'use client'
 
 import { ProjectCard } from '@/components/ProjectCard'
+import { ProjectNavigation } from '@/components/ProjectNavigation'
 import OnekoCat from '@/components/OnekoCat'
 import FadeIn from '@/components/FadeIn'
 import { FadeInUp } from '@/components/ui/PageTransitions'
@@ -37,7 +38,7 @@ export default function ProjectDetailClient({ project, allProjects }: ProjectDet
               <FadeInUp delay={0.4}>
                 <div className="sm:px-12 py-2">
                   <div className="px-4">
-                    <ProjectCard project={project} isDetailed allProjects={allProjects} />
+                    <ProjectCard project={project} isDetailed />
                   </div>
                 </div>
               </FadeInUp>
@@ -52,6 +53,7 @@ export default function ProjectDetailClient({ project, allProjects }: ProjectDet
                   ))}
                 </section>
               )}
+              <div className="sm:px-12 px-4"><ProjectNavigation currentProject={project} allProjects={allProjects} /></div>
               <div className="pb-16 sm:pb-20" />
             </div>
           </div>
