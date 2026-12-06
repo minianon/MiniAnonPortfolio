@@ -40,7 +40,7 @@ export default function NewHeroSection() {
           <main className="prose dark:prose-invert max-w-none text-base">
             <section id="about" aria-label="About me" className="px-4 sm:px-12 pt-5 pb-6">
               <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed m-0">
-                Hey, I’m Tushar, known online as <strong className="text-neutral-900 dark:text-white">Mini Anon</strong>. I&apos;m a software engineer and former Microsoft intern (Azure Edge + Platform). I share what I learn about technology, careers and building products, and mentor people at different stages of their journey.
+                Hey, I’m Tushar, known online as <strong className="text-neutral-900 dark:text-white">Mini Anon</strong>. I&apos;m a software engineer and former Microsoft intern. I share what I learn about technology, careers and building products, and mentor people at different stages of their journey.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a href="#projects" className="no-underline"><NeumorphButton className="px-4 py-2 text-sm font-medium text-neutral-800 dark:text-white/90">View projects ↓</NeumorphButton></a>
