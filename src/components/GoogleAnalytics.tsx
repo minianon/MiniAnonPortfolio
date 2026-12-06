@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Script from 'next/script'
+import Link from 'next/link'
 
 type Gtag = (...args: unknown[]) => void
 type AnalyticsWindow = Window & { gtag?: Gtag; dataLayer?: unknown[]; [key: string]: unknown }
@@ -29,7 +30,7 @@ export default function GoogleAnalytics() {
     w['ga-disable-' + id] = false
     if (!w.gtag) {
       w.dataLayer = w.dataLayer || []
-      w.gtag = function () { w.dataLayer!.push(arguments) }
+      w.gtag = (...args: unknown[]) => { w.dataLayer!.push(args) }
       w.gtag('js', new Date())
       w.gtag('config', id, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false })
     }
@@ -63,7 +64,7 @@ export default function GoogleAnalytics() {
       {choice === 'yes' && <Script src={'https://www.googletagmanager.com/gtag/js?id=' + id} strategy="afterInteractive" />}
       <aside aria-label="Optional analytics" className="fixed bottom-4 right-4 z-50 max-w-xs rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-3 text-xs shadow-md">
         {choice === null ? <>
-          <p>Allow optional Google Analytics to help improve this portfolio? <a href="/privacy" className="underline">Privacy details</a></p>
+          <p>Allow optional Google Analytics to help improve this portfolio? <Link href="/privacy" className="underline">Privacy details</Link></p>
           <div className="mt-2 flex gap-3"><button onClick={() => choose('yes')} className="underline">Allow</button><button onClick={() => choose('no')} className="underline">Decline</button></div>
         </> : <button onClick={() => setChoice(null)} className="underline">Analytics preferences</button>}
       </aside>
