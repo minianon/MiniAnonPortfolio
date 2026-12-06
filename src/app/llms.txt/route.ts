@@ -1,4 +1,4 @@
-import { projects } from '@/data/projects'
+import { getProjectById, projectGroups } from '@/data/projects'
 import { portfolioPages } from '@/data/portfolioPages'
 import { blogs } from '@/data/blogs'
 import { experiences } from '@/data/experience'
@@ -26,10 +26,17 @@ function buildLlmsTxt() {
     '',
     '## Projects',
     '',
-    ...projects.map((p) => {
-      const links = [p.liveLink && `[live](${p.liveLink})`, p.githubLink && `[code](${p.githubLink})`].filter(Boolean).join(', ')
-      return `- [${p.title}](${SITE}/projects/${p.id}): ${p.description}${links ? ` (${links})` : ''}`
-    }),
+    ...projectGroups.flatMap(group => [
+      `### ${group.title}`,
+      '',
+      ...group.ids.flatMap(id => {
+        const p = getProjectById(id)
+        if (!p) return []
+        const links = [p.liveLink && `[live](${p.liveLink})`, p.githubLink && `[code](${p.githubLink})`].filter(Boolean).join(', ')
+        return [`- [${p.title}](${SITE}/projects/${p.id}): ${p.description}${links ? ` (${links})` : ''}`]
+      }),
+      '',
+    ]),
     '',
     '## Recognition',
     '',
