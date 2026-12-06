@@ -64,7 +64,7 @@ export default async function OpengraphImage() {
               Tushar Bhardwaj
             </div>
             <div style={{ display: 'flex', marginTop: 14, fontSize: 30, color: '#a1a1aa' }}>
-              Mini Anon · Software Engineer & AI Builder · ex-Microsoft
+              Mini Anon · Software Engineer
             </div>
           </div>
         </div>
