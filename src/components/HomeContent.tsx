@@ -121,6 +121,14 @@ export default function NewHeroSection() {
 
               <SectionBorder className="mt-0 pt-0" />
 
+              <nav aria-label="More about me" className="px-4 sm:px-12 pb-6 flex flex-wrap gap-4 text-sm text-neutral-600 dark:text-neutral-400">
+                <Link href="/media-kit" className="underline underline-offset-4">Collaborations &amp; media kit</Link>
+                <Link href="/uses" className="underline underline-offset-4">Developer setup</Link>
+                <Link href="/now" className="underline underline-offset-4">Now</Link>
+                <Link href="/faq" className="underline underline-offset-4">FAQ</Link>
+                <Link href="/privacy" className="underline underline-offset-4">Privacy</Link>
+              </nav>
+
               {/* Experience Section */}
               <Reveal delay={0.1}>
                 <div className="sm:px-12 py-2">
