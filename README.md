@@ -1,6 +1,6 @@
 # Tushar Bhardwaj
 
-Software Engineer | AI Builder | Ex-Microsoft Software Engineering Intern
+Software Engineer | Former Microsoft Software Engineering Intern
 
 Portfolio: [minianon.in](https://minianon.in)  
 MiniLink: [link.minianon.in/tusharbhardwaj](https://link.minianon.in/tusharbhardwaj)
@@ -9,7 +9,7 @@ MiniLink: [link.minianon.in/tusharbhardwaj](https://link.minianon.in/tusharbhard
 
 ## About
 
-I build from zero to one. Known online as Mini Anon, I am a software engineer and AI builder who takes ideas to production at light speed. Having shipped high-performance systems as a Software Engineering Intern at Microsoft, I engineer full-stack applications—from visual workflow canvases to SaaS platforms featured at Times Square. I work across the entire product lifecycle, focusing less on stack debates and more on delivering products that solve real-world problems.
+I'm Tushar Bhardwaj, known online as Mini Anon. I work on software products and share practical technical and career resources. I previously interned with Microsoft's Azure Edge + Platform team, and mentor developers and professionals through Topmate.
 
 ---
 
@@ -47,13 +47,21 @@ Curated developer study systems and engineering playbooks:
 
 ## Recognition & Milestones
 
-* Featured twice at Times Square for community contributions and mentoring.
+* Featured three times at Times Square for community contributions and mentoring.
 * Secured and completed a Software Engineering Internship at Microsoft, building container orchestrator controller nodes.
-* Top 0.1% mentor on Topmate, guiding over 500+ students and developers into engineering roles.
-* Winner of the SaaS Market Competition & Runner-up at Vibeathon.
-* Grown a professional community of 24k+ followers on LinkedIn.
+* Top 0.1% mentor on Topmate, mentoring 500+ developers.
+* Winner of the SaaS Market Competition, runner-up at Vibeathon, and 7th place at New Year Codeathon 2025.
+* Grown a professional community of 27K+ followers on LinkedIn.
 
 ---
+
+## Learning and mentorship
+
+- [Mentorship and resources](https://minianon.in/mentor)
+- [Original digital toolkits](https://minianon.in/toolkits)
+- [Mini Anon Weekly](https://minianon.in/newsletter)
+- [Community](https://minianon.in/topmate-community)
+- [YouTube](https://www.youtube.com/@minianondev)
 
 ## Elsewhere
 

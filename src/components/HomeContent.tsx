@@ -2,300 +2,120 @@ import Link from 'next/link'
 import DiagonalPattern from './DiagonalPattern'
 import BannerSection from './BannerSection'
 import ProfileHeader from './ProfileHeader'
-import ContentSection from './ContentSection'
-import ContentParagraph from './ContentParagraph'
 import SectionBorder from './SectionBorder'
 import ExperienceContent from './ExperienceContent'
 import Reachout from './Reachout'
-import CallToAction from './CallToAction'
-import ContributionsDisplay from './ContributionsDisplay'
-import TechStackMarquee from './TechStackMarquee'
-import { Reveal } from './Reveal'
-import { projects } from '@/data/projects'
+import { projects, featuredProjectIds } from '@/data/projects'
+import { achievements, offerings, testimonials } from '@/data/highlights'
 import { MasonryProjectCard } from './MasonryProjectCard'
-import { blogs } from '@/data/blogs'
-import { BlogCard } from './BlogCard'
-import { sponsors } from '@/data/sponsors'
-import SponsorShowcase from './SponsorShowcase'
-import { SponsorButtons } from './SponsorButton'
 import NeumorphButton from './NeumorphButton'
-import LazyMount from './LazyMount'
-import { StatsStrip, FreeResources, Community, Testimonials } from './Highlights'
-import { Recognition, Media, Philosophy } from './HighlightsStatic'
+import { StatsStrip } from './Highlights'
+
+const titleClass = "text-xl sm:text-2xl font-[family-name:var(--font-instrument-serif)] text-neutral-800 dark:text-neutral-100 mb-3"
+const sectionClass = "px-4 sm:px-12 py-6 sm:py-8"
+const mutedClass = "text-sm text-neutral-600 dark:text-neutral-400"
+const featured = featuredProjectIds.flatMap(id => projects.filter(project => project.id === id))
+
+function QuickLink({ href, title, description }: { href: string; title: string; description: string }) {
+  return (
+    <Link href={href} className="group flex flex-col gap-1 rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-900 p-4 no-underline hover:border-black/30 dark:hover:border-white/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
+      <span className="flex justify-between gap-2 font-medium text-sm text-black/85 dark:text-white/90">{title}<span aria-hidden="true" className="text-neutral-400">↗</span></span>
+      <span className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">{description}</span>
+    </Link>
+  )
+}
 
 export default function NewHeroSection() {
   return (
     <div className="min-h-screen transition-colors duration-300 relative" style={{ fontFamily: 'var(--font-hk-grotesk)' }}>
       <div className="relative mx-auto max-w-4xl">
-        {/* Diagonal Patterns */}
         <DiagonalPattern side="left" />
         <DiagonalPattern side="right" />
-        
-        {/* Main Content */}
         <div className="mx-auto sm:w-[calc(100%-120px)] w-full max-w-4xl sm:px-0">
-          {/* Banner Section */}
-          <div>
-            <BannerSection 
-              bannerImage="/banner.gif"
-              quote="The best way to predict the future is to invent it."
-            />
-          </div>
-          
-          {/* Profile Header */}
-          <div>
-            <ProfileHeader 
-              name="Tushar Bhardwaj"
-              age="22"
-              title="engineer • developer • builder"
-              profileImage="/pfp.jpeg"
-              nowBuilding={{ name: "Weaave", href: "/projects/weaave" }}
-              socialLinks={{
-                twitter: "https://x.com/minianondev",
-                github: "https://github.com/minianon",
-                linkedin: "https://www.linkedin.com/in/minianon",
-                resume: "/resume",
-              }}
-            />
-          </div>
-          
-          {/* Content Prose */}
-          <div className="prose dark:prose-invert max-w-none">
-            <div className="text-base">
-              {/* Current Role Section */}
-              <div>
-                <ContentSection
-                  subtitle="Software Engineer | AI Builder"
-                  title=''
-                  className="mt-6"
-                >
-                  <div></div>
-                </ContentSection>
+          <BannerSection bannerImage="/banner.gif" quote="Small steps, every day." compact />
+          <ProfileHeader name="Tushar Bhardwaj" title="Software Engineer" profileImage="/pfp.jpeg" socialLinks={{
+            twitter: "https://x.com/minianondev", github: "https://github.com/minianon", linkedin: "https://www.linkedin.com/in/minianon", resume: "/resume",
+          }} />
+
+          <main className="prose dark:prose-invert max-w-none text-base">
+            <section id="about" aria-label="About me" className="px-4 sm:px-12 pt-5 pb-6">
+              <p className="text-base sm:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed m-0">
+                Hey, I’m Tushar, known online as <strong className="text-neutral-900 dark:text-white">Mini Anon</strong>. I&apos;m a software engineer and former Microsoft intern (Azure Edge + Platform). I share what I learn about technology, careers and building products, and mentor people at different stages of their journey.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a href="#projects" className="no-underline"><NeumorphButton className="px-4 py-2 text-sm font-medium text-neutral-800 dark:text-white/90">View projects ↓</NeumorphButton></a>
+                <a href="#resources" className="no-underline"><NeumorphButton className="px-4 py-2 text-sm font-medium text-neutral-800 dark:text-white/90">Resources &amp; mentorship ↓</NeumorphButton></a>
               </div>
-              
-              <div>
-                <SectionBorder className="mt-6" />
+              <div className="mt-6"><StatsStrip /></div>
+            </section>
+            <SectionBorder className="mt-0" />
+
+            <section id="experience" className={sectionClass}>
+              <h2 className={titleClass}>Experience &amp; achievements</h2>
+              <ExperienceContent />
+              <h3 className="text-sm font-medium text-neutral-700 dark:text-neutral-300 mt-4 mb-2">Recognition</h3>
+              <ul className="m-0 list-none p-0 space-y-2">
+                {achievements.filter(a => a.title !== 'Microsoft SWE Intern').map(item => (
+                  <li key={item.title} className="text-sm text-neutral-700 dark:text-neutral-300 flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-start py-2 border-b border-neutral-200/70 dark:border-neutral-800">
+                    <div>{item.href ? <a className="font-medium hover:underline" href={item.href} target="_blank" rel="noopener noreferrer">{item.title} ↗</a> : <span className="font-medium">{item.title}</span>}
+                    {item.detail && <p className="m-0 text-xs text-neutral-500 dark:text-neutral-400">{item.detail}</p>}</div>
+                    {item.links && <div className="flex flex-wrap gap-2 text-xs text-neutral-500">{item.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="hover:underline">{link.label} ↗</a>)}</div>}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-wrap gap-4 text-sm"><Link href="/resume" className="underline underline-offset-4">Resume</Link><Link href="/uses" className="underline underline-offset-4">Developer setup</Link><Link href="/now" className="underline underline-offset-4">What I’m exploring</Link></div>
+            </section>
+            <SectionBorder className="mt-0" />
+
+            <section id="projects" className={sectionClass}>
+              <h2 className={titleClass}>Projects</h2>
+              <p className={mutedClass}>A few of the products and tools I&apos;ve built.</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-3 group mt-4">
+                {featured.map(project => <MasonryProjectCard key={project.id} project={project} />)}
               </div>
-              
-              {/* About Section */}
-              <div>
-                <ContentSection className="pb-6 sm:pb-8 pt-4 sm:pt-6 px-2 sm:px-0">
-                  <ContentParagraph className="mb-2 text-base sm:text-lg">
-                    <span className="font-medium dark:text-white text-black">I build from zero to one.</span> Known online as <span className="font-medium dark:text-white text-black">Mini Anon</span>, I am a software engineer and AI builder who takes ideas to production at light speed. Having shipped high-performance systems as a Software Engineering Intern at <a href="https://microsoft.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#006FEE] transition-colors font-medium border-b border-neutral-300 dark:border-neutral-700">Microsoft</a>, I engineer full-stack applications—from visual workflow canvases to SaaS platforms featured at Times Square. I work across the entire product lifecycle, focusing less on stack debates and more on delivering products that solve real-world problems.
-                  </ContentParagraph>
-                </ContentSection>
+              <div className="mt-5 flex flex-wrap gap-4 text-sm">
+                <Link href="/projects" className="underline underline-offset-4">All projects &amp; case studies →</Link>
+                <Link href="/youtube" className="underline underline-offset-4">Product walkthroughs →</Link>
+                <Link href="/github" className="underline underline-offset-4">GitHub →</Link>
               </div>
+            </section>
+            <SectionBorder className="mt-0" />
 
-              {/* Stats Strip */}
-              <div>
-                <div className="sm:px-12 px-4 pb-6 sm:pb-8">
-                  <StatsStrip />
-                </div>
+            <section id="resources" className={sectionClass}>
+              <h2 className={titleClass}>Resources &amp; mentorship</h2>
+              <p className={mutedClass}>Free learning material, original digital products and personalized guidance.</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                <QuickLink title="Free developer resources" description="Interview playbooks, revision notes and career resources." href="/resources" />
+                {offerings.filter(o => o.href === '/mentor' || o.href === '/toolkits').map(o => <QuickLink key={o.href} title={o.title} description={o.description} href={o.href} />)}
+                <QuickLink title="Articles & insights" description="Interview experiences and lessons from software engineering." href="/blogs" />
               </div>
+              {testimonials[0] && (
+                <figure className="mt-6 rounded-lg border border-neutral-200 dark:border-neutral-800 p-4 m-0">
+                  <blockquote className="text-sm text-neutral-700 dark:text-neutral-300 m-0 not-italic border-0 p-0">“{testimonials[0].quote}”</blockquote>
+                  <figcaption className="mt-2 text-xs text-neutral-500">{testimonials[0].name} · {testimonials[0].date} · <Link href="/mentor" className="underline">More reviews on Topmate</Link></figcaption>
+                </figure>
+              )}
+            </section>
+            <SectionBorder className="mt-0" />
 
-              <div>
-                <SectionBorder className="mt-6" />
+            <section id="connect" className={sectionClass}>
+              <h2 className={titleClass}>Connect</h2>
+              <p className={mutedClass}>Stay in touch, join the community or explore ways to work together.</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                <QuickLink title="Mini Anon Weekly" description="Free email updates on technology, careers and products." href="/newsletter" />
+                <QuickLink title="Mini Anon Community" description="Free and Pro membership options on Topmate." href="/topmate-community" />
+                <QuickLink title="Collaborations" description="Brand partnerships and business enquiries." href="/media-kit" />
+                <QuickLink title="Support my work" description="GitHub Sponsors and Buy Me a Chai." href="/sponsors" />
               </div>
-
-              {/* Experience Section */}
-              <Reveal delay={0.1}>
-                <div className="sm:px-12 py-2">
-                  <h2 className="text-base sm:text-xl mb-3 opacity-20 mt-4 sm:mt-6 px-4 font-[family-name:var(--font-instrument-serif)]">Professional Experience</h2>
-                  <div className="px-4">
-                    <ExperienceContent />
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-4" />
-              </Reveal>
-
-              {/* Proof of Work */}
-              <Reveal delay={0.1}>
-                <div className="sm:px-12 py-2">
-                  <div className="px-4 mb-4 sm:mb-6 mt-4 sm:mt-6">
-                    <h2 className="text-base sm:text-xl opacity-20 font-[family-name:var(--font-instrument-serif)]">Proof of Work</h2>
-                  </div>
-                  <div className="px-4">
-                    <div className="grid grid-cols-1 gap-4 sm:gap-3 sm:grid-cols-2 group">
-                      {projects.slice(0, 6).map((project) => (
-                        <MasonryProjectCard key={project.id} project={project} />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="px-4 flex justify-center mt-6 sm:mt-8 mb-4 sm:mb-6">
-                    <Link href="/projects">
-                      <NeumorphButton className="inline-flex items-center gap-1 px-4 py-2 text-xs sm:text-sm text-neutral-800 dark:text-white/80 hover:text-neutral-900 dark:hover:text-white">
-                        <span>View All</span>
-                        <span>→</span>
-                      </NeumorphButton>
-                    </Link>
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* Watch Me Build */}
-              <Reveal delay={0.1}>
-                <Media />
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* Recognition */}
-              <Reveal delay={0.1}>
-                <Recognition />
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* Tech Stack Section */}
-              <Reveal delay={0.1}>
-                <div className="sm:px-12 mt-4 sm:mt-6 mb-4 sm:mb-6">
-                  <div className="px-4">
-                    <TechStackMarquee className="w-full" />
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* GitHub Contributions */}
-              <Reveal delay={0.1}>
-                <div className="sm:px-12 px-0 mt-4">
-                  <h2 className="text-base font-[family-name:var(--font-instrument-serif)] sm:text-xl opacity-20 leading-relaxed -tracking-[0.01em] mb-4 px-4">
-                    GitHub Contributions <span className="opacity-20">●</span> @minianon
-                  </h2>
-                  <div className="mb-4 sm:mb-6">
-                    <LazyMount minHeight={180}>
-                      <ContributionsDisplay
-                        username="minianon"
-                        variant="compact"
-                        className="w-full"
-                      />
-                    </LazyMount>
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* Insights Section */}
-              <Reveal delay={0.1}>
-                <div className="sm:px-12 py-2">
-                  <div className="px-4 mb-4 sm:mb-6 mt-4 sm:mt-6">
-                    <h2 className="text-base sm:text-xl opacity-20 font-[family-name:var(--font-instrument-serif)]">Insights</h2>
-                  </div>
-                  <div className="px-4">
-                    <div className="space-y-0 group">
-                      {blogs.slice(0, 3).map((blog) => (
-                        <BlogCard key={blog.id} blog={blog} />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="px-4 flex justify-center mt-6 sm:mt-8 mb-4 sm:mb-6">
-                    <Link href="/blogs">
-                      <NeumorphButton className="inline-flex items-center gap-1 px-4 py-2 text-xs sm:text-sm text-neutral-800 dark:text-white/80 hover:text-neutral-900 dark:hover:text-white">
-                        <span>View More</span>
-                        <span>→</span>
-                      </NeumorphButton>
-                    </Link>
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* Interview Playbooks */}
-              <Reveal delay={0.1}>
-                <FreeResources />
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* Community */}
-              <Reveal delay={0.1}>
-                <Community />
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* Philosophy */}
-              <Reveal delay={0.1}>
-                <Philosophy />
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* Sponsors Section */}
-              <Reveal delay={0.1}>
-                <div className="sm:px-12 py-2">
-                  <div className="px-4 mb-4 sm:mb-6 mt-4 sm:mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <h2 className="text-base sm:text-xl opacity-20 font-[family-name:var(--font-instrument-serif)] m-0">Sponsors</h2>
-                    <SponsorButtons className="sm:justify-end" />
-                  </div>
-                  <div className="px-4 mb-4 sm:mb-6">
-                    <SponsorShowcase sponsors={sponsors} showEmptySlot={false} />
-                  </div>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* Testimonials */}
-              <Reveal delay={0.1}>
-                <LazyMount minHeight={460}>
-                  <Testimonials />
-                </LazyMount>
-              </Reveal>
-
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-
-              {/* call to action*/}
-              <Reveal delay={0.1}>
-                <div className="px-4 sm:px-12">
-                  <CallToAction/>
-                </div>
-              </Reveal>
-              
-              <Reveal delay={0.05}>
-                <SectionBorder className="mt-0 pt-0" />
-              </Reveal>
-              
-              {/* Reachout Section */}
-              <Reveal delay={0.1}>
-                <div className="mt-4 sm:mt-6">
-                  <Reachout 
-                    title="Let's connect"
-                    subtitle="Find me on these platforms"
-                  />
-                </div>
-              </Reveal>
-            </div>
-          </div>
+              <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                <Link href="/whatsapp" className="underline underline-offset-4">Job alerts on WhatsApp</Link>
+                <Link href="/telegram" className="underline underline-offset-4">Telegram</Link>
+                <Link href="/faq" className="underline underline-offset-4">FAQ</Link>
+                <Link href="/privacy" className="underline underline-offset-4">Privacy</Link>
+              </div>
+            </section>
+          </main>
+          <Reachout title="Elsewhere" subtitle="Find me on these platforms" />
         </div>
       </div>
     </div>

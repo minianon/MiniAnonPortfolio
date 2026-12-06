@@ -24,14 +24,14 @@ interface ProfileHeaderProps {
 
 export default function ProfileHeader({
   name = "Tushar Bhardwaj",
-  age = "22",
-  title = "engineer • developer • builder",
+  age,
+  title = "Software Engineer",
   profileImage = "/pfp.jpeg",
   nowBuilding,
   socialLinks = {
-    twitter: "https://x.com/Tusharab2004",
-    github: "https://github.com/TuShArBhArDwA",
-    linkedin: "https://www.linkedin.com/in/bhardwajtushar2004/",
+    twitter: "https://x.com/minianondev",
+    github: "https://github.com/minianon",
+    linkedin: "https://www.linkedin.com/in/minianon",
     resume: "/resume",
   }
 }: ProfileHeaderProps) {
@@ -56,7 +56,7 @@ export default function ProfileHeader({
             {name}
           </h1>
           <p className="text-neutral-500 dark:text-neutral-400 text-xs sm:text-sm">
-            {age} • {title}
+            {age ? `${age} • ` : ""}{title}
           </p>
           {nowBuilding && (
             <a

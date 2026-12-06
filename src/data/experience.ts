@@ -10,42 +10,67 @@ export interface ExperienceItem {
 
 export const experiences: ExperienceItem[] = [
   {
-    company: "Vitti Capital",
-    position: "Python Developer",
-    duration: "Mar 2026 – Present",
-    description: "Built a real-time options trading dashboard and developed AI-powered financial market intelligence pipelines.",
-    achievements: [
-      "Built a real-time options trading dashboard (OptionScope) using WebSockets, enabling sub-second tracking of prices, Greeks, and multi-leg strategies across 150+ symbols.",
-      "Designed a high-performance, serverless architecture with optimized data handling and edge rewrites, ensuring scalable, low-latency communication without backend overhead.",
-      "Developed an AI-powered market intelligence pipeline using LLMs to generate summaries, sentiment scores, and actionable insights from financial announcements in near real-time."
+    "company": "Vitti Capital",
+    "position": "Python Developer",
+    "duration": "Mar 2026 – Present",
+    "description": "Develop real-time financial analytics and AI-assisted market intelligence tools.",
+    "achievements": [
+      "Built real-time market analytics platforms, including an options dashboard covering 150+ symbols.",
+      "Developed concurrent order execution and multi-account trading workflows with a focus on latency and reliability.",
+      "Implemented streaming data visualizations, paper-trading workflows and strategy monitoring tools.",
+      "Developed AI-assisted workflows for financial announcement summaries and market intelligence."
     ],
-    href: "https://vitti.capital",
-    logoUrl: "/vitti.jpeg",
+    "href": "https://vitti.capital",
+    "logoUrl": "/vitti.jpeg"
   },
   {
-    company: "topmate.io",
-    position: "Industry Evangelist",
-    duration: "Sep 2024 – Present",
-    description: "Conducted technical mentoring sessions to guide peers and students through resume building and interview strategy.",
-    achievements: [
-      "Delivered 300+ mentorship sessions helping students and developers improve resumes, prepare for technical interviews, and navigate software engineering careers.",
-      "Achieved Top 0.1% mentor ranking with a 4.67/5 rating, earning recognition such as People’s Choice and Community Care badges.",
-      "Provided personalized guidance on problem-solving frameworks, interview strategy, and confidence-building to improve interview readiness."
+    "company": "topmate.io",
+    "position": "Career Mentor",
+    "duration": "Sep 2024 – Present",
+    "description": "Provide practical career, technical and product-building guidance.",
+    "achievements": [
+      "Mentored 500+ developers and working professionals on technical interviews, career strategy, resumes, portfolios and software engineering fundamentals.",
+      "Recognized among the top 0.1% of Topmate mentors for developer mentorship.",
+      "Provide individual consultations and community-based learning for developers, creators and aspiring founders."
     ],
-    href: "https://topmate.io/tusharbhardwaj",
-    logoUrl: "/topmate.jpeg",
+    "href": "https://topmate.io/tusharbhardwaj",
+    "logoUrl": "/topmate.jpeg"
   },
   {
-    company: "Microsoft",
-    position: "Software Engineering Intern",
-    duration: "Jun 2025 – Aug 2025",
-    description: "Designed and benchmarked container control-plane horizontal scaling Kubernetes controllers in Go.",
-    achievements: [
-      "Designed and built a shard-aware Kubernetes controller in Go to enable horizontal scaling of control-plane reconciliation workloads.",
-      "Improved reconciliation throughput by optimizing informer reuse and event-driven processing, reducing unnecessary API server calls.",
-      "Performed performance benchmarking and load testing on Kubernetes clusters to identify system bottlenecks and improve controller reliability."
+    "company": "Microsoft",
+    "position": "Software Engineering Intern · Azure Edge + Platform",
+    "duration": "Jun 2025 – Aug 2025",
+    "description": "Worked on scalable Kubernetes infrastructure with the Azure Edge + Platform team.",
+    "achievements": [
+      "Designed a shard-aware Kubernetes controller in Go using consistent hashing to distribute reconciliation workloads across replicas.",
+      "Implemented fault-tolerant shard reassignment to improve availability during replica failovers.",
+      "Enabled parallel reconciliation, reducing CPU utilization by 28%.",
+      "Benchmarked controller performance and reliability on Kubernetes clusters."
     ],
-    href: "https://microsoft.com",
-    logoUrl: "/microsoft.png",
+    "href": "https://microsoft.com",
+    "logoUrl": "/microsoft.png"
+  },
+  {
+    "company": "Self-employed",
+    "position": "Freelance Software Developer",
+    "duration": "Jan 2024 – Apr 2025",
+    "description": "Delivered full-stack web applications for clients in e-commerce and education.",
+    "achievements": [
+      "Delivered production-ready full-stack applications for three clients using React and Next.js.",
+      "Built responsive user interfaces with Tailwind CSS and Framer Motion.",
+      "Developed backend APIs and managed end-to-end implementation and deployment."
+    ]
+  },
+  {
+    "company": "LeetCode",
+    "position": "Problem Reviewer and Solution Author",
+    "duration": "Apr 2024 – Sep 2024",
+    "description": "Reviewed programming problems and authored algorithmic explanations.",
+    "achievements": [
+      "Reviewed coding problems, edge cases, test cases and solutions for accuracy and quality.",
+      "Authored and reviewed algorithmic solutions with attention to correctness, efficiency and clarity.",
+      "Contributed to maintaining high-quality technical learning content for developers."
+    ],
+    "href": "https://leetcode.com"
   }
 ]

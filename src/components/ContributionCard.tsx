@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, ChevronDown, ChevronUp, GitMerge } from 'lucide-react'
-import { fallbackContributions } from '@/lib/github'
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
 
 interface Contribution {
@@ -21,7 +20,7 @@ interface Contribution {
 
 export default function OpenSourceContributionsCard() {
   const [showAll, setShowAll] = useState(false)
-  const [contributions, setContributions] = useState<Contribution[]>(fallbackContributions)
+  const [contributions, setContributions] = useState<Contribution[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -29,7 +28,7 @@ export default function OpenSourceContributionsCard() {
       try {
         setLoading(true)
         
-        const response = await fetch('/api/github-contributions?username=KartikLabhshetwar&limit=50')
+        const response = await fetch('/api/github-contributions?username=minianon&limit=50')
         const data = await response.json()
         
         if (data.success && data.contributions.length > 0) {
@@ -75,6 +74,7 @@ export default function OpenSourceContributionsCard() {
         </div>
       ) : (
         <div className="space-y-4 group">
+          {!displayedContributions.length && <p className="text-sm text-neutral-500">No contributions available right now.</p>}
           {displayedContributions.map((contribution, index) => (
           <motion.div
             key={contribution.title}

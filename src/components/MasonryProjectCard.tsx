@@ -35,7 +35,7 @@ export const MasonryProjectCard = ({ project, className = "" }: MasonryProjectCa
               quality={75}
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-br from-cyan-400/20 via-blue-500/20 to-purple-600/20 rounded-md transition-transform duration-300 group-has-hover:group-hover/item:scale-105" />
+            <div className="w-full h-full grid place-items-center bg-neutral-100 dark:bg-zinc-900 rounded-md p-6"><span className="font-[family-name:var(--font-instrument-serif)] text-2xl text-neutral-800 dark:text-neutral-100 text-center">{project.title}</span></div>
           )}
         </div>
         
@@ -43,6 +43,8 @@ export const MasonryProjectCard = ({ project, className = "" }: MasonryProjectCa
           <span className="text-[15px] leading-7 text-black/80 group-has-hover:hover:text-black dark:text-white/80 dark:group-has-hover:hover:text-white font-medium transition-colors duration-300">
             {project.title}
           </span>
+          {project.status && <span className="ml-2 text-xs text-neutral-500 dark:text-neutral-400">{project.status}</span>}
+          <p className="m-0 mt-1 text-xs text-neutral-600 dark:text-neutral-400">{project.description}</p>
         </div>
       </div>
     </Link>

@@ -89,6 +89,7 @@ export const ProjectCard = ({ project, isDetailed = false, allProjects = [] }: P
             )}
           </div>
         </div>
+        {project.status && <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400 mb-3">{project.status}</p>}
         <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4 sm:mb-6">
           {project.tags.map(tag => (
             <span key={tag} className="px-2 sm:px-3 py-0.5 sm:py-1 bg-neutral-100 border-2 border-neutral-500 dark:bg-neutral-800 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200 rounded-full text-xs">

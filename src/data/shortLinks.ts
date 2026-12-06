@@ -16,5 +16,9 @@ export const shortLinks: Record<string, string> = {
   x: 'https://x.com/minianondev',
   twitter: 'https://x.com/minianondev',
   medium: 'https://medium.com/@minianon',
-  youtube: 'https://www.youtube.com/watch?v=4nCCIvL8SvQ',
+  youtube: 'https://www.youtube.com/@minianondev',
+  newsletter: 'https://topmate.io/tusharbhardwaj/f/mini-anon-weekly-join-the-list',
+  toolkits: 'https://topmate.io/tusharbhardwaj/new/Mu3IU3JKXo',
+  'topmate-community': 'https://topmate.io/tusharbhardwaj/community',
+  'interview-kit': 'https://topmate.io/tusharbhardwaj/1534803',
 }

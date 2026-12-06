@@ -1,7 +1,8 @@
 'use client'
 
 import OnekoCat from '@/components/OnekoCat'
-import { MasonryGrid } from '@/components/MasonryGrid'
+import { MasonryProjectCard } from '@/components/MasonryProjectCard'
+import { projectGroups } from '@/data/projects'
 import FadeIn from '@/components/FadeIn'
 import DiagonalPattern from '@/components/DiagonalPattern'
 import PageNavigation from '@/components/Navigation'
@@ -30,10 +31,10 @@ export default function ProjectsListClient({ projects }: ProjectsListClientProps
                       <PageNavigation />
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-[family-name:var(--font-instrument-serif)] italic font-medium mb-4 text-neutral-900 dark:text-neutral-100 tracking-tight">
-                      proof of work
+                      Projects
                     </h1>
                     <p className="text-lg text-neutral-500 dark:text-neutral-400 tracking-wide">
-                      A showcase of my work and side projects.
+                      Products, engineering work and experiments.
                     </p>
                   </div>
                 </div>
@@ -41,7 +42,15 @@ export default function ProjectsListClient({ projects }: ProjectsListClientProps
               
               <div className="sm:px-12 py-2">
                 <div className="px-4">
-                  <MasonryGrid projects={projects} />
+                  {projectGroups.map(group => (
+                    <section key={group.title} className="mb-8">
+                      <h2 className="text-xl font-[family-name:var(--font-instrument-serif)] text-neutral-900 dark:text-neutral-100">{group.title}</h2>
+                      <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1 mb-4">{group.description}</p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 group">
+                        {group.ids.flatMap(id => projects.filter(project => project.id === id)).map(project => <MasonryProjectCard key={project.id} project={project} />)}
+                      </div>
+                    </section>
+                  ))}
                   
                   {/* More on GitHub button */}
                   <FadeIn delay={0.5}>

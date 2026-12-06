@@ -3,11 +3,13 @@ import Image from 'next/image'
 interface BannerSectionProps {
   quote?: string
   bannerImage?: string
+  compact?: boolean
 }
 
 export default function BannerSection({ 
   quote = "You make your own luck if you stay at it long enough.",
-  bannerImage = "/banner.jpg"
+  bannerImage = "/banner.jpg",
+  compact = false
 }: BannerSectionProps) {
   return (
     <div className="w-full mb-2 relative">
@@ -16,7 +18,7 @@ export default function BannerSection({
           alt="Banner" 
           width={1240} 
           height={900} 
-          className="rounded-none w-full h-[180px] sm:h-[270px] object-cover" 
+          className={`rounded-none w-full object-cover ${compact ? "h-[110px] sm:h-[160px]" : "h-[180px] sm:h-[270px]"}`} 
           src={bannerImage}
           style={{ color: 'transparent', minHeight: '100px' }}
           priority
