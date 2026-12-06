@@ -1,6 +1,18 @@
+import { resources } from './highlights'
+
 export type SitePage = { title: string; description: string; intro: string; groups: { heading: string; body: string; links?: { label: string; href: string }[] }[] }
 
 export const portfolioPages: Record<string, SitePage> = {
+  resources: {
+    title: 'Free developer resources',
+    description: 'Free software engineering interview preparation, system design, DSA, Git, operating systems, databases and career learning resources from Mini Anon.',
+    intro: 'Start here if you want practical, free learning material. The resources below include curated open-source guides and my own learning resources.',
+    groups: [
+      { heading: 'Free career resources', body: 'Revision material and opportunities for developers.', links: [{ label: 'Free interview revision kit', href: '/interview-kit' }, { label: 'Career opportunities hub', href: 'https://topmate.io/tusharbhardwaj/1687823' }] },
+      ...resources.map(resource => ({ heading: resource.title, body: resource.description, links: [{ label: 'View resource', href: resource.href }] })),
+      { heading: 'Need personalized guidance?', body: 'Explore optional one-to-one consultations and original paid toolkits separately.', links: [{ label: 'Mentorship', href: '/mentor' }, { label: 'Digital toolkits', href: '/toolkits' }] },
+    ]
+  },
   'media-kit': {
     title: 'Media kit & collaborations',
     description: 'Partner with Tushar Bhardwaj (Mini Anon), a software engineer and creator with 27K+ LinkedIn followers and 500+ developers mentored.',
