@@ -106,16 +106,6 @@ export default function NewHeroSection() {
 
             </section>
           </main>
-          <nav aria-label="More links" className="px-4 sm:px-12 pt-3 pb-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-neutral-600 dark:text-neutral-400">
-            <Link href="/uses" className="hover:underline">Setup</Link>
-            <Link href="/now" className="hover:underline">Now</Link>
-            <Link href="/youtube" className="hover:underline">YouTube</Link>
-            <Link href="/sponsors" className="hover:underline">Support</Link>
-            <Link href="/whatsapp" className="hover:underline">WhatsApp</Link>
-            <Link href="/telegram" className="hover:underline">Telegram</Link>
-            <Link href="/faq" className="hover:underline">FAQ</Link>
-            <Link href="/privacy" className="hover:underline">Privacy</Link>
-          </nav>
           <Reachout title="Elsewhere" subtitle="Find me on these platforms" />
         </div>
       </div>

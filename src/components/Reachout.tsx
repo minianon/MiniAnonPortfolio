@@ -1,6 +1,7 @@
 'use client'
 import Image from "next/image";
-import { FaGithub, FaLink, FaLinkedin, FaPaperclip, FaXTwitter } from "react-icons/fa6";
+import Link from "next/link";
+import { FaGithub, FaLink, FaLinkedin, FaPaperclip, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { IoMdMail } from "react-icons/io";
 import NeumorphButton from "./NeumorphButton";
 import { VisitorCount } from "./VisitorCount";
@@ -11,6 +12,7 @@ interface ReachoutProps {
   subtitle?: string
   socialLinks?: {
     twitter?: string
+    youtube?: string
     resume?: string
     github?: string
     linkedin?: string
@@ -24,6 +26,7 @@ export default function Reachout({
   subtitle = "Find me on these platforms",
   socialLinks = {
     twitter: "https://x.com/minianondev",
+    youtube: "https://www.youtube.com/@minianondev",
     github: "https://github.com/minianon",
     linkedin: "https://www.linkedin.com/in/minianon",
     resume: "/resume",
@@ -43,7 +46,7 @@ export default function Reachout({
           </p>
         </div>
         
-        <div className="flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-4">
+        <div className="flex flex-wrap justify-center sm:justify-start gap-2">
           {socialLinks.github && (
             <Tooltip
               content={
@@ -89,7 +92,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaGithub className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     GitHub
@@ -125,7 +128,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaXTwitter className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     X
@@ -161,11 +164,22 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaLinkedin className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     LinkedIn
                   </span>
+                </NeumorphButton>
+              </a>
+            </Tooltip>
+          )}
+
+          {socialLinks.youtube && (
+            <Tooltip content="Product walkthroughs and technology videos" padded>
+              <a className="touch-manipulation active:opacity-75" href={socialLinks.youtube} aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
+                  <FaYoutube className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
+                  <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">YouTube</span>
                 </NeumorphButton>
               </a>
             </Tooltip>
@@ -186,7 +200,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <IoMdMail className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     Mail
@@ -211,7 +225,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaPaperclip className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     Resume
@@ -236,7 +250,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaLink className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     All links
@@ -247,6 +261,14 @@ export default function Reachout({
           )}
         </div>
         
+        <nav aria-label="More about me" className="mt-5 flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-2 text-xs text-neutral-600 dark:text-neutral-400">
+          <Link href="/uses" className="hover:underline">Developer setup</Link>
+          <Link href="/now" className="hover:underline">Now</Link>
+          <Link href="/sponsors" className="hover:underline">Support my work</Link>
+          <Link href="/faq" className="hover:underline">FAQ</Link>
+          <Link href="/privacy" className="hover:underline">Privacy</Link>
+        </nav>
+
         {/* Footer Section */}
         <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200 dark:border-gray-800">
           <div className="flex flex-col items-center space-y-2 sm:flex-row sm:justify-between sm:items-center sm:space-y-0 text-center sm:text-left">
