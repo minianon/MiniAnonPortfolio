@@ -23,7 +23,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://minianon.in'),
-  title: 'Tushar Bhardwaj',
+  title: 'Tushar Bhardwaj (Mini Anon) | Software Engineer',
   description: 'Tushar Bhardwaj (Mini Anon) — software engineer, AI builder and ex-Microsoft SWE intern. Products like Weaave and ShortlistMe, free interview playbooks, job-alert communities, and mentorship for 500+ developers.',
   keywords: [
     'Tushar Bhardwaj',
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
     'Topmate mentor',
   ],
   openGraph: {
-    title: 'Tushar Bhardwaj — Mini Anon | Software Engineer & AI Builder',
-    description: 'Software engineer & AI builder, ex-Microsoft SWE intern. Products, free interview playbooks, job-alert communities, and mentorship for 500+ developers.',
+    title: 'Tushar Bhardwaj — Mini Anon | Software Engineer',
+    description: 'Software engineer, former Microsoft intern and mentor to 500+ developers. Projects, original toolkits, free learning resources and consultations.',
     url: 'https://minianon.in/',
     siteName: 'Tushar Bhardwaj — Mini Anon',
     locale: 'en_US',
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tushar Bhardwaj — Mini Anon | Software Engineer & AI Builder',
-    description: 'Software engineer & AI builder, ex-Microsoft SWE intern. Products, free interview playbooks, job-alert communities, and mentorship for 500+ developers.',
+    title: 'Tushar Bhardwaj — Mini Anon | Software Engineer',
+    description: 'Software engineer, former Microsoft intern and mentor to 500+ developers. Projects, original toolkits, free learning resources and consultations.',
     creator: '@minianondev',
   },
   robots: {
@@ -84,6 +84,7 @@ const personJsonLd = {
     'https://www.linkedin.com/in/minianon',
     'https://x.com/minianondev',
     'https://medium.com/@minianon',
+    'https://www.youtube.com/@minianondev',
     'https://topmate.io/tusharbhardwaj',
     'https://link.minianon.in/tusharbhardwaj',
   ],
