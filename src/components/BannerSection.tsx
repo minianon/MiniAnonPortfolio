@@ -18,7 +18,7 @@ export default function BannerSection({
           alt="Banner" 
           width={1240} 
           height={900} 
-          className={`rounded-none w-full object-cover ${compact ? "h-[110px] sm:h-[160px]" : "h-[180px] sm:h-[270px]"}`} 
+          className={`rounded-none w-full ${compact ? "h-[140px] sm:h-[190px] object-contain object-right bg-black" : "h-[180px] sm:h-[270px] object-cover"}`} 
           src={bannerImage}
           style={{ color: 'transparent', minHeight: '100px' }}
           priority
