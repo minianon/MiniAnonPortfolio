@@ -33,7 +33,7 @@ export default function NewHeroSection() {
         <DiagonalPattern side="right" />
         <div className="mx-auto sm:w-[calc(100%-120px)] w-full max-w-4xl sm:px-0">
           <BannerSection bannerImage="/banner.gif" quote="Small steps, every day." compact />
-          <ProfileHeader name="Tushar Bhardwaj" title="Software Engineer" profileImage="/pfp.jpeg" socialLinks={{
+          <ProfileHeader name="Tushar Bhardwaj" title="Software Engineer" profileImage="/profile-photo.svg" socialLinks={{
             twitter: "https://x.com/minianondev", github: "https://github.com/minianon", linkedin: "https://www.linkedin.com/in/minianon", resume: "/resume",
           }} />
 
