@@ -46,7 +46,7 @@ export default function Reachout({
           </p>
         </div>
         
-        <div className="flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-4">
+        <div className="flex flex-wrap justify-center sm:justify-start gap-2">
           {socialLinks.github && (
             <Tooltip
               content={
@@ -92,7 +92,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaGithub className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     GitHub
@@ -128,7 +128,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaXTwitter className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     X
@@ -164,7 +164,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaLinkedin className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     LinkedIn
@@ -177,7 +177,7 @@ export default function Reachout({
           {socialLinks.youtube && (
             <Tooltip content="Product walkthroughs and technology videos" padded>
               <a className="touch-manipulation active:opacity-75" href={socialLinks.youtube} aria-label="YouTube" target="_blank" rel="noopener noreferrer">
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaYoutube className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">YouTube</span>
                 </NeumorphButton>
@@ -200,7 +200,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <IoMdMail className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     Mail
@@ -225,7 +225,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaPaperclip className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     Resume
@@ -250,7 +250,7 @@ export default function Reachout({
                   userSelect: "none",
                 }}
               >
-                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-3 sm:py-2">
+                <NeumorphButton className="flex items-center gap-1.5 sm:gap-2 px-2.5 py-2">
                   <FaLink className="text-[20px] sm:text-[18px] text-neutral-800 dark:text-white/80 shrink-0" />
                   <span className="hidden sm:inline text-sm font-medium text-neutral-800 dark:text-white/80">
                     All links
