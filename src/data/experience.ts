@@ -71,6 +71,7 @@ export const experiences: ExperienceItem[] = [
       "Authored and reviewed algorithmic solutions with attention to correctness, efficiency and clarity.",
       "Contributed to maintaining high-quality technical learning content for developers."
     ],
-    "href": "https://leetcode.com"
+    "href": "https://leetcode.com",
+    "logoUrl": "/leetcode.svg"
   }
 ]
