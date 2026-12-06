@@ -62,11 +62,11 @@ export default function GoogleAnalytics() {
   return (
     <>
       {choice === 'yes' && <Script src={'https://www.googletagmanager.com/gtag/js?id=' + id} strategy="afterInteractive" />}
-      <aside aria-label="Optional analytics" className="fixed bottom-4 right-4 z-50 max-w-xs rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-3 text-xs shadow-md">
+      <aside aria-label="Optional analytics" className={`fixed left-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-[120] rounded-lg border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 shadow-lg ${choice === null ? "right-4 sm:right-auto sm:w-[340px] p-4 text-sm" : "max-w-[calc(100vw-2rem)] px-3 py-2 text-xs"}`}>
         {choice === null ? <>
-          <p>Allow optional Google Analytics to help improve this portfolio? <Link href="/privacy" className="underline">Privacy details</Link></p>
-          <div className="mt-2 flex gap-3"><button onClick={() => choose('yes')} className="underline">Allow</button><button onClick={() => choose('no')} className="underline">Decline</button></div>
-        </> : <button onClick={() => setChoice(null)} className="underline">Analytics preferences</button>}
+          <p className="leading-relaxed">Allow optional Google Analytics to help improve this portfolio? <Link href="/privacy" className="underline underline-offset-2">Privacy details</Link></p>
+          <div className="mt-3 flex gap-2"><button type="button" onClick={() => choose('yes')} className="min-h-10 flex-1 rounded-md border border-neutral-300 dark:border-neutral-600 px-3 font-medium hover:bg-neutral-100 dark:hover:bg-neutral-800">Allow</button><button type="button" onClick={() => choose('no')} className="min-h-10 flex-1 rounded-md border border-neutral-300 dark:border-neutral-600 px-3 font-medium hover:bg-neutral-100 dark:hover:bg-neutral-800">Decline</button></div>
+        </> : <button type="button" onClick={() => setChoice(null)} className="underline underline-offset-2">Analytics preferences</button>}
       </aside>
     </>
   )
