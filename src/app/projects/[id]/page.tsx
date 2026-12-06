@@ -1,4 +1,4 @@
-import { getProjectById, getAllProjects } from '@/data/projects'
+import { getProjectById, getAllProjects, projectGroups } from '@/data/projects'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
 import ProjectDetailClient from '@/components/ProjectDetailClient'
@@ -56,6 +56,7 @@ export default async function ProjectPage({ params }: Props) {
     url: `https://minianon.in/projects/${project.id}`,
     image: project.image ? `https://minianon.in${project.image}` : undefined,
     ...(!project.status && project.id !== 'controllersync' && project.id !== 'revert' ? { applicationCategory: 'WebApplication' } : {}),
+    genre: projectGroups.find(group => (group.ids as readonly string[]).includes(project.id))?.title,
     keywords: project.tags.join(', '),
     sameAs: [project.liveLink, project.githubLink].filter(Boolean),
     author: { '@id': 'https://minianon.in/#person' },
