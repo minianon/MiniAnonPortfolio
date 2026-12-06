@@ -49,7 +49,7 @@ export const portfolioPages: Record<string, SitePage> = {
     description: 'Answers about Mini Anon, Tushar Bhardwaj, software engineering mentorship, free resources, digital products and collaborations.',
     intro: 'Quick answers to common questions about my work and offerings.',
     groups: [
-      { heading: 'Who is Mini Anon?', body: 'Mini Anon is the online identity of Tushar Bhardwaj, a software engineer and former Microsoft Azure Edge + Platform intern. I share technology, career and product-building resources.' },
+      { heading: 'Who is Mini Anon?', body: 'Mini Anon is the online identity of Tushar Bhardwaj, a software engineer and former Microsoft software engineering intern. I share technology, career and product-building resources.' },
       { heading: 'Who can book a session?', body: 'Students, developers, working professionals, creators and aspiring founders can choose a focused consultation based on their goals.', links: [{ label: 'View consultations', href: '/mentor' }] },
       { heading: 'Where can I find free resources?', body: 'My GitHub interview playbooks and the Software Engineering Interview Revision Kit are free learning resources.', links: [{ label: 'GitHub', href: '/github' }, { label: 'Free revision kit', href: '/interview-kit' }] },
       { heading: 'What is Mini Anon Weekly?', body: 'A free email list for practical career, engineering, creator and product-building updates. You can unsubscribe anytime.', links: [{ label: 'Join the newsletter', href: '/newsletter' }] },

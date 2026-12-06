@@ -71,14 +71,14 @@ export const metadata: Metadata = {
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': 'https://minianon.in/#person',
   name: 'Tushar Bhardwaj',
-  alternateName: 'Mini Anon',
-  url: 'https://minianon.in',
+  alternateName: ['Mini Anon', 'minianon', 'minianondev'],
+  url: 'https://minianon.in/',
   image: 'https://minianon.in/profile-photo.svg',
   jobTitle: 'Software Engineer',
-  description: 'Software engineer and AI builder, ex-Microsoft SWE intern. Builds AI products and developer tools, and mentors developers.',
+  description: 'Tushar Bhardwaj, known online as Mini Anon, is a software engineer, former Microsoft intern, creator and mentor who shares developer resources and builds software products.',
   worksFor: { '@type': 'Organization', name: 'Vitti Capital' },
-  alumniOf: { '@type': 'Organization', name: 'Microsoft' },
   knowsAbout: ['Software Engineering', 'Artificial Intelligence', 'Distributed Systems', 'Kubernetes', 'Full-stack Development', 'System Design'],
   sameAs: [
     'https://github.com/minianon',
@@ -94,9 +94,12 @@ const personJsonLd = {
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'Tushar Bhardwaj — Mini Anon',
-  url: 'https://minianon.in',
-  author: { '@type': 'Person', name: 'Tushar Bhardwaj' },
+  '@id': 'https://minianon.in/#website',
+  name: 'Mini Anon',
+  alternateName: 'Tushar Bhardwaj',
+  url: 'https://minianon.in/',
+  author: { '@id': 'https://minianon.in/#person' },
+  inLanguage: 'en',
 }
 
 export default function RootLayout({
