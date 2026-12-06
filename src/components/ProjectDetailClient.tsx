@@ -7,6 +7,7 @@ import { FadeInUp } from '@/components/ui/PageTransitions'
 import DiagonalPattern from '@/components/DiagonalPattern'
 import PageNavigation from '@/components/Navigation'
 import { Project } from '@/types/project'
+import { caseStudies } from '@/data/caseStudies'
 
 interface ProjectDetailClientProps {
   project: Project;
@@ -40,6 +41,17 @@ export default function ProjectDetailClient({ project, allProjects }: ProjectDet
                   </div>
                 </div>
               </FadeInUp>
+              {caseStudies[project.id] && (
+                <section className="sm:px-12 px-4 py-8">
+                  <h2 className="text-xl font-[family-name:var(--font-instrument-serif)]">Project case study</h2>
+                  {Object.entries(caseStudies[project.id]).map(([label, body]) => (
+                    <div key={label} className="mt-5">
+                      <h3 className="capitalize font-medium">{label}</h3>
+                      <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{body}</p>
+                    </div>
+                  ))}
+                </section>
+              )}
               <div className="pb-16 sm:pb-20" />
             </div>
           </div>
