@@ -1,7 +1,7 @@
 import { projects } from '@/data/projects'
 import { blogs } from '@/data/blogs'
 import { experiences } from '@/data/experience'
-import { achievements, communities, media, resources, stats } from '@/data/highlights'
+import { achievements, communities, media, offerings, resources, stats } from '@/data/highlights'
 
 export const dynamic = 'force-static'
 
@@ -17,7 +17,6 @@ function buildLlmsTxt() {
     '',
     `- Website: ${SITE}`,
     '- Also known as: Mini Anon (@minianon)',
-    '- Currently building: Weaave, a visual AI workflow builder',
     `- At a glance: ${stats.map((s) => `${s.value.toLocaleString('en-US')}${s.suffix} ${s.label}`).join(' · ')}`,
     '',
     '## Experience',
@@ -47,6 +46,10 @@ function buildLlmsTxt() {
     '',
     ...resources.map((r) => `- [${r.title}](${r.href}): ${r.description}`),
     '',
+    '## Learning and mentorship',
+    '',
+    ...offerings.map((o) => `- [${o.title}](${SITE}${o.href}): ${o.description}`),
+    '',
     '## Community',
     '',
     ...communities.map((c) => `- [${c.name}](${c.href}): ${c.description}`),
@@ -62,6 +65,7 @@ function buildLlmsTxt() {
     '- LinkedIn: https://www.linkedin.com/in/minianon',
     '- X: https://x.com/minianondev',
     '- Mentorship (Topmate): https://topmate.io/tusharbhardwaj',
+    '- YouTube: https://www.youtube.com/@minianondev',
     '- All links: https://link.minianon.in/tusharbhardwaj',
     '',
     '## Optional',
