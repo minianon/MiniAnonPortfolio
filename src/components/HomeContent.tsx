@@ -12,6 +12,7 @@ import ContributionsDisplay from './ContributionsDisplay'
 import TechStackMarquee from './TechStackMarquee'
 import { Reveal } from './Reveal'
 import { projects } from '@/data/projects'
+import { offerings } from '@/data/highlights'
 import { MasonryProjectCard } from './MasonryProjectCard'
 import { blogs } from '@/data/blogs'
 import { BlogCard } from './BlogCard'
@@ -45,10 +46,8 @@ export default function NewHeroSection() {
           <div>
             <ProfileHeader 
               name="Tushar Bhardwaj"
-              age="22"
-              title="engineer • developer • builder"
+              title="Software Engineer"
               profileImage="/pfp.jpeg"
-              nowBuilding={{ name: "Weaave", href: "/projects/weaave" }}
               socialLinks={{
                 twitter: "https://x.com/minianondev",
                 github: "https://github.com/minianon",
@@ -64,7 +63,7 @@ export default function NewHeroSection() {
               {/* Current Role Section */}
               <div>
                 <ContentSection
-                  subtitle="Software Engineer | AI Builder"
+                  subtitle="Mini Anon"
                   title=''
                   className="mt-6"
                 >
@@ -80,7 +79,10 @@ export default function NewHeroSection() {
               <div>
                 <ContentSection className="pb-6 sm:pb-8 pt-4 sm:pt-6 px-2 sm:px-0">
                   <ContentParagraph className="mb-2 text-base sm:text-lg">
-                    <span className="font-medium dark:text-white text-black">I build from zero to one.</span> Known online as <span className="font-medium dark:text-white text-black">Mini Anon</span>, I am a software engineer and AI builder who takes ideas to production at light speed. Having shipped high-performance systems as a Software Engineering Intern at <a href="https://microsoft.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#006FEE] transition-colors font-medium border-b border-neutral-300 dark:border-neutral-700">Microsoft</a>, I engineer full-stack applications—from visual workflow canvases to SaaS platforms featured at Times Square. I work across the entire product lifecycle, focusing less on stack debates and more on delivering products that solve real-world problems.
+                    Hey, I’m Tushar Bhardwaj, known online as <span className="font-medium dark:text-white text-black">Mini Anon</span>. I&apos;m a software engineer with experience in full-stack development, AI and distributed systems. I previously interned with Microsoft&apos;s Azure Edge + Platform team.
+                  </ContentParagraph>
+                  <ContentParagraph className="mb-2 text-base sm:text-lg">
+                    I share practical resources, write about technology and careers, and mentor developers, working professionals, creators and aspiring founders. Explore my projects, free learning resources or personalized guidance.
                   </ContentParagraph>
                 </ContentSection>
               </div>
@@ -95,6 +97,29 @@ export default function NewHeroSection() {
               <div>
                 <SectionBorder className="mt-6" />
               </div>
+
+              {/* Learning and mentorship */}
+              <Reveal delay={0.1}>
+                <section aria-labelledby="offerings-title" className="sm:px-12 py-2">
+                  <div className="px-4 mt-4 sm:mt-6 mb-4">
+                    <h2 id="offerings-title" className="text-base sm:text-xl font-[family-name:var(--font-instrument-serif)] text-neutral-600 dark:text-neutral-400">Learn &amp; grow</h2>
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Practical resources and guidance for your next step.</p>
+                  </div>
+                  <div className="px-4 grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 sm:mb-6">
+                    {offerings.map((offering) => (
+                      <a key={offering.href} href={offering.href} target="_blank" rel="noopener noreferrer"
+                        className="group flex flex-col gap-1 rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-900 p-4 no-underline hover:border-black/30 dark:hover:border-white/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2">
+                        <div className="flex justify-between gap-2 text-sm font-medium text-black/85 dark:text-white/90">
+                          <span>{offering.title}</span><span aria-hidden="true" className="text-neutral-400 group-hover:text-[#006FEE]">↗</span>
+                        </div>
+                        <p className="m-0 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">{offering.description}</p>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              </Reveal>
+
+              <SectionBorder className="mt-0 pt-0" />
 
               {/* Experience Section */}
               <Reveal delay={0.1}>
