@@ -4,7 +4,7 @@ export const revalidate = 3600
 
 // Returns { [repoName]: stars } for all of a user's public repos in one GitHub call.
 export async function GET() {
-  const token = process.env.GITHUB_TOKEN || process.env.NEXT_PUBLIC_GITHUB_TOKEN
+  const token = process.env.GITHUB_TOKEN
   try {
     const repos: { name: string; stargazers_count: number }[] = []
     for (let page = 1; page <= 5; page++) {
