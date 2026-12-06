@@ -4,16 +4,14 @@ export const projects: Project[] = [
   {
     "id": "revert",
     "title": "Revert",
-    "description": "Community-first professional networking project — under development.",
-    "longDescription": "Revert is a professional networking project inspired by the challenges faced by job seekers. It is currently under development; this description does not imply that planned features have launched.",
+    "description": "Community-first professional networking project.",
+    "longDescription": "Revert is a community-first professional networking project inspired by the challenges faced by job seekers. Its focus is professional connection and career discovery.",
     "liveLink": "https://revert.minianon.in",
     "image": "/revert.svg",
     "tags": [
       "Professional Networking",
-      "Community",
-      "Under Development"
-    ],
-    "status": "Under development"
+      "Community"
+    ]
   },
   {
     "id": "controllersync",
