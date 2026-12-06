@@ -50,12 +50,12 @@ export default async function ProjectPage({ params }: Props) {
   
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': project.status ? 'CreativeWork' : project.id === 'controllersync' ? 'SoftwareSourceCode' : 'SoftwareApplication',
+    '@type': project.id === 'revert' || project.status ? 'CreativeWork' : project.id === 'controllersync' ? 'SoftwareSourceCode' : 'SoftwareApplication',
     name: project.title,
     description: project.longDescription ?? project.description,
     url: `https://minianon.in/projects/${project.id}`,
     image: project.image ? `https://minianon.in${project.image}` : undefined,
-    ...(!project.status && project.id !== 'controllersync' ? { applicationCategory: 'WebApplication' } : {}),
+    ...(!project.status && project.id !== 'controllersync' && project.id !== 'revert' ? { applicationCategory: 'WebApplication' } : {}),
     keywords: project.tags.join(', '),
     sameAs: [project.liveLink, project.githubLink].filter(Boolean),
     author: { '@type': 'Person', name: 'Tushar Bhardwaj', url: 'https://minianon.in' },

@@ -41,7 +41,7 @@ export const portfolioPages: Record<string, SitePage> = {
     groups: [
       { heading: 'Engineering', body: 'Full-stack product development, distributed systems, developer experience, AI-assisted development and reliable automation.' },
       { heading: 'Education and mentorship', body: 'Sharing practical interview preparation, software engineering resources, digital toolkits and personalized consultations.', links: [{ label: 'Mentorship', href: '/mentor' }, { label: 'Free interview revision kit', href: '/interview-kit' }] },
-      { heading: 'Products and community', body: 'I am exploring better ways for job seekers and professionals to connect. Revert is under development; this page does not announce upcoming capabilities.', links: [{ label: 'Projects', href: '/projects' }, { label: 'Mini Anon Weekly', href: '/newsletter' }] },
+      { heading: 'Products and community', body: 'I am exploring better ways for job seekers and professionals to connect through Revert.', links: [{ label: 'Projects', href: '/projects' }, { label: 'Mini Anon Weekly', href: '/newsletter' }] },
     ]
   },
   faq: {
