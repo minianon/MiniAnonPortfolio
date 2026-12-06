@@ -1,6 +1,7 @@
 'use client'
 
 import { ProjectCard } from '@/components/ProjectCard'
+import Link from 'next/link'
 import { ProjectNavigation } from '@/components/ProjectNavigation'
 import FadeIn from '@/components/FadeIn'
 import { FadeInUp } from '@/components/ui/PageTransitions'
@@ -49,6 +50,16 @@ export default function ProjectDetailClient({ project, allProjects }: ProjectDet
                       <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">{body}</p>
                     </div>
                   ))}
+                </section>
+              )}
+              {project.id === 'revert' && (
+                <section className="sm:px-12 px-4 py-6">
+                  <h2 className="text-xl font-[family-name:var(--font-instrument-serif)]">Job-alert community</h2>
+                  <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">Follow the Mini Anon job-alert channels on your preferred platform.</p>
+                  <div className="mt-3 flex flex-wrap gap-4 text-sm">
+                    <Link href="/whatsapp" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">WhatsApp job alerts ↗</Link>
+                    <Link href="/telegram" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Telegram job alerts ↗</Link>
+                  </div>
                 </section>
               )}
               <div className="sm:px-12 px-4"><ProjectNavigation currentProject={project} allProjects={allProjects} /></div>
