@@ -21,9 +21,9 @@ export interface Resource {
 
 export const stats: Stat[] = [
   { value: 500, suffix: "+", label: "Devs mentored" },
-  { value: 26, suffix: "K+", label: "LinkedIn followers" },
+  { value: 27, suffix: "K+", label: "LinkedIn followers" },
   { value: 2.6, suffix: "K", label: "Community", live: "whatsapp" },
-  { value: 1000, suffix: "+", label: "Days of LeetCode" },
+  { value: 1350, suffix: "+", label: "LeetCode problems" },
 ]
 
 export const achievements: Achievement[] = [
@@ -43,7 +43,8 @@ export const achievements: Achievement[] = [
     href: "https://topmate.io/tusharbhardwaj",
   },
   {
-    title: "2× Hackathon winner",
+    title: "Hackathon achievements",
+    detail: "SaaS Market winner · Vibeathon runner-up · 7th place, New Year Codeathon 2025",
     links: [
       { label: "SaaS Market", href: "https://x.com/joni_vrbt/status/2028263528583348552?s=20" },
       { label: "Vibeathon", href: "https://x.com/joni_vrbt/status/2042710597704519848?s=20" },
@@ -51,12 +52,12 @@ export const achievements: Achievement[] = [
   },
   {
     title: "LeetCode top 14,100 globally",
-    detail: "1,300+ problems solved",
+    detail: "1,350+ problems solved",
     href: "https://leetcode.com/u/minianon/",
   },
   {
     title: "Patent & research",
-    detail: "Published a patent; Edu Hub accepted at 2 academic conferences",
+    detail: "Published patent application; Edu Hub accepted at 2 academic conferences",
   },
 ]
 
@@ -73,6 +74,13 @@ export const resources: Resource[] = [
   { title: "GitHub Basics", description: "Practical Git & GitHub essentials", href: "https://github.com/minianon/github_basics" },
 ]
 
+export const offerings: Resource[] = [
+  { title: "Mentorship & Consultations", description: "Focused 1:1 sessions, technical reviews and career or product guidance.", href: "/mentor" },
+  { title: "Digital Toolkits", description: "Original, self-paced resources for engineering, careers, creators and founders.", href: "/toolkits" },
+  { title: "Mini Anon Weekly", description: "Free email updates on technology, careers and building products.", href: "/newsletter" },
+  { title: "Community", description: "Explore free resources and Pro membership options.", href: "/topmate-community" },
+]
+
 export interface Community {
   name: string
   description: string
@@ -86,9 +94,9 @@ export interface Community {
 export const communities: Community[] = [
   {
     name: "Revert",
-    description: "Job alerts, questions and referrals — where you're a username, not a phone number.",
+    description: "A community-first professional networking project inspired by job seekers.",
     href: "https://revert.minianon.in/",
-    cta: "Join Revert",
+    cta: "Explore Revert",
     platform: "revert",
   },
   {
