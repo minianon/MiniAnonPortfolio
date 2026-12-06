@@ -40,7 +40,7 @@ export default function ProjectsListClient({ projects }: ProjectsListClientProps
                       Projects
                     </h1>
                     <p className="text-lg text-neutral-500 dark:text-neutral-400 tracking-wide">
-                      A selection of products and engineering projects I've built.
+                      Selected products and engineering projects.
                     </p>
                   </div>
                 </div>
@@ -52,13 +52,13 @@ export default function ProjectsListClient({ projects }: ProjectsListClientProps
                     const featured = group.projects.filter(project => showcaseIds.has(project.id))
                     if (!featured.length) return null
                     return (
-                    <section key={group.title} className="mb-8">
+                      <section key={group.title} className="mb-8">
                       <h2 className="text-xl font-[family-name:var(--font-instrument-serif)] text-neutral-900 dark:text-neutral-100">{group.title === 'Engineering & Experiments' ? 'Engineering' : group.title}</h2>
                       <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1 mb-4">{group.title === 'Engineering & Experiments' ? 'Systems engineering and distributed infrastructure.' : group.description}</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 group">
                         {featured.map(project => <MasonryProjectCard key={project.id} project={project} />)}
                       </div>
-                    </section>
+                      </section>
                     )
                   })}
 
