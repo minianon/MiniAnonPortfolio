@@ -67,7 +67,7 @@ export default function NewHeroSection() {
 
             <section id="projects" className={sectionClass}>
               <h2 className={titleClass}>Projects</h2>
-              <p className={mutedClass}>A few of the products and tools I&apos;ve built.</p>
+              <p className={mutedClass}>AI workflows, career tools and creator products.</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-3 group mt-4">
                 {featured.map(project => <MasonryProjectCard key={project.id} project={project} />)}
               </div>
