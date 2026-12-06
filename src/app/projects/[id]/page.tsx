@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: Props) {
     ...(!project.status && project.id !== 'controllersync' && project.id !== 'revert' ? { applicationCategory: 'WebApplication' } : {}),
     keywords: project.tags.join(', '),
     sameAs: [project.liveLink, project.githubLink].filter(Boolean),
-    author: { '@type': 'Person', name: 'Tushar Bhardwaj', url: 'https://minianon.in' },
+    author: { '@id': 'https://minianon.in/#person' },
   }
 
   return (
