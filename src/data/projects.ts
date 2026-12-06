@@ -19,6 +19,7 @@ export const projects: Project[] = [
     "description": "Shard-aware Kubernetes controller demonstrating distributed reconciliation.",
     "longDescription": "An open-source Kubernetes custom controller that explores sharding and consistent hashing to distribute resource reconciliation across replicas. The public repository describes the Go implementation, shard ownership, rebalancing and testing on Kind clusters.",
     "githubLink": "https://github.com/tbhardwaj20/ControllerSync",
+    "image": "/images/controllersync.png",
     "tags": [
       "Go",
       "Kubernetes",
@@ -33,6 +34,7 @@ export const projects: Project[] = [
     "longDescription": "A keyboard-first personal workspace designed to organize daily tasks, focus sessions, expenses and deadlines in one place. The public source documents deployment considerations.",
     "liveLink": "https://vault.minianon.in",
     "githubLink": "https://github.com/minianon/AnonVault",
+    "image": "/images/anonvault-cover.svg",
     "tags": [
       "Productivity",
       "Web App",
@@ -45,6 +47,7 @@ export const projects: Project[] = [
     "description": "Collect and showcase testimonials from clients and collaborators.",
     "longDescription": "A testimonial wall that helps individuals collect feedback, manage submissions and showcase approved testimonials.",
     "githubLink": "https://github.com/minianon/MiniVouch",
+    "image": "/images/minivouch.png",
     "tags": [
       "Testimonials",
       "Web App",
@@ -57,6 +60,7 @@ export const projects: Project[] = [
     "description": "Conversational AI platform with text, voice and memory.",
     "longDescription": "A conversational AI project using FastAPI, LangGraph and LiveKit to explore multi-agent orchestration, conversational memory and real-time voice interaction.",
     "githubLink": "https://github.com/minianon/RecallAI",
+    "image": "/images/recallai-cover.svg",
     "tags": [
       "FastAPI",
       "LangGraph",
@@ -70,6 +74,7 @@ export const projects: Project[] = [
     "description": "Webinar streaming and audience engagement platform.",
     "longDescription": "A webinar platform prototype focused on live streaming, attendee calls to action and lead management. The public repository includes a product walkthrough.",
     "githubLink": "https://github.com/minianon/Spotlight",
+    "image": "/images/spotlight.png",
     "tags": [
       "Live Streaming",
       "Webinars",
@@ -82,6 +87,7 @@ export const projects: Project[] = [
     "description": "AI-assisted student workspace for organizing information and tasks.",
     "longDescription": "A student-focused multi-agent AI prototype that explores converting scattered notices, documents and notes into structured tasks and study resources.",
     "githubLink": "https://github.com/minianon/LifeOS",
+    "image": "/images/lifeos-cover.svg",
     "tags": [
       "Next.js",
       "Groq",
@@ -96,6 +102,7 @@ export const projects: Project[] = [
     "longDescription": "A tool for creators preparing a product launch, with platform-specific draft posts and social visual assets.",
     "liveLink": "https://launchhype.site",
     "githubLink": "https://github.com/minianon/LaunchHype",
+    "image": "/images/launchhype-cover.svg",
     "tags": [
       "Creator Tools",
       "AI",
