@@ -25,7 +25,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL('https://minianon.in'),
   title: 'Tushar Bhardwaj (Mini Anon) | Software Engineer',
-  description: 'Tushar Bhardwaj (Mini Anon), software engineer and former Microsoft intern. Explore software projects, free interview resources, career mentorship, digital toolkits and collaborations.',
+  description: 'Tushar Bhardwaj (Mini Anon) is a software engineer, former Microsoft intern and mentor. Explore my projects, developer resources and consultations.',
   keywords: [
     'Tushar Bhardwaj',
     'Mini Anon',
