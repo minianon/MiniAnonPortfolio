@@ -26,7 +26,7 @@ export default function ProfileHeader({
   name = "Tushar Bhardwaj",
   age,
   title = "Software Engineer",
-  profileImage = "/pfp.jpeg",
+  profileImage = "/profile-photo.svg",
   nowBuilding,
   socialLinks = {
     twitter: "https://x.com/minianondev",
