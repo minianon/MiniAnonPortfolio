@@ -1,7 +1,7 @@
 // minianon.in/<key> -> destination. Edit a destination here and every shared short link follows it.
 // Served as temporary (307) redirects so browsers don't cache them when a destination changes.
 export const shortLinks: Record<string, string> = {
-  resume: 'https://drive.google.com/file/d/1c6H5jGh3-JZhmqd36VhTLsROKH9SkC47/view?usp=sharing',
+  resume: 'https://drive.google.com/file/d/1RlYjBy5ejR5vqoGV5yC6vsSSqBazmDF0/view?usp=sharing',
   chai: 'https://buymeachai.ezee.li/minianon',
   sponsor: 'https://github.com/sponsors/minianon',
   mentor: 'https://topmate.io/tusharbhardwaj',
