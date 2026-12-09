@@ -1,6 +1,37 @@
 import { BlogPost } from '@/types/blog'
 
 export const blogs: BlogPost[] = [
+  // Posts about the apps I build. Each lives on the app's own site (its canonical), so they link there rather than to Medium.
+  {
+    id: 'why-i-built-revert',
+    title: 'Why I built Revert',
+    readTime: '3 min read',
+    externalUrl: 'https://revert.minianon.in/blog/why-i-built-revert'
+  },
+  {
+    id: 'why-i-built-clackboard',
+    title: 'I made my laptop keyboard sound like a mechanical one',
+    readTime: '3 min read',
+    externalUrl: 'https://clackboard.minianon.in/blog/why-i-built-clackboard/'
+  },
+  {
+    id: 'shortlistme-not-getting-shortlisted',
+    title: 'You’re Not Getting Shortlisted — And You Don’t Even Know Why',
+    readTime: '3 min read',
+    externalUrl: 'https://shortlistme.site/blog/not-getting-shortlisted'
+  },
+  {
+    id: 'minilink-for-developers',
+    title: 'MiniLink: The Most Customizable Link-in-Bio Platform for Developers (2026)',
+    readTime: '3 min read',
+    externalUrl: 'https://link.minianon.in/blog/minilink-customizable-link-in-bio-for-developers'
+  },
+  {
+    id: 'minilink-best-free-link-in-bio',
+    title: 'Best Free Link-in-Bio Platform in 2026',
+    readTime: '3 min read',
+    externalUrl: 'https://link.minianon.in/blog/best-free-link-in-bio-platform-2026'
+  },
   {
     id: 'eightfold-ai-internship',
     title: 'Inside Eightfold.ai’s Agentic AI Internship Hiring Process (2026)',
