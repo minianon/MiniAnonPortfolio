@@ -85,7 +85,10 @@ export default function NewHeroSection() {
                 {offerings.filter(o => o.href === '/mentor' || o.href === '/toolkits').map(o => <QuickLink key={o.href} title={o.title} description={o.description} href={o.href} />)}
 
               </div>
-              <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-400">Read my <Link href="/blogs" className="underline underline-offset-4">articles and interview experiences</Link>.</p>
+              <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-neutral-500 dark:text-neutral-400">
+                <Link href="/blogs" className="underline underline-offset-4">Blog</Link>
+                <Link href="/interview-experiences" className="underline underline-offset-4">Interview experiences</Link>
+              </div>
               {testimonials[0] && (
                 <figure className="mt-6 rounded-lg border border-neutral-200 dark:border-neutral-800 p-4 m-0">
                   <blockquote className="text-sm text-neutral-700 dark:text-neutral-300 m-0 not-italic border-0 p-0">“{testimonials[0].quote}”</blockquote>

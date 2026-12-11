@@ -1,6 +1,6 @@
 import { getProjectSections } from '@/data/projects'
 import { portfolioPages } from '@/data/portfolioPages'
-import { blogs } from '@/data/blogs'
+import { blogs, interviewExperiences } from '@/data/blogs'
 import { experiences } from '@/data/experience'
 import { achievements, communities, media, offerings, resources, stats } from '@/data/highlights'
 
@@ -51,6 +51,9 @@ function buildLlmsTxt() {
     '## Writing',
     '',
     ...blogs.map((b) => `- [${b.title}](${b.externalUrl})`),
+    '',
+    '## Interview experiences',
+    ...interviewExperiences.map((b) => `- [${b.title}](${b.externalUrl})`),
     '- More on Medium: https://medium.com/@minianon',
     '',
     '## Free interview playbooks (open source)',
@@ -85,7 +88,8 @@ function buildLlmsTxt() {
     '## Optional',
     '',
     `- [Projects](${SITE}/projects): all projects`,
-    `- [Blog](${SITE}/blogs): all articles`,
+    `- [Blog](${SITE}/blogs): product articles and build stories`,
+    `- [Interview experiences](${SITE}/interview-experiences): firsthand hiring experiences`,
     `- [Sponsor](${SITE}/sponsors): Buy me a chai (https://buymeachai.ezee.li/minianon) or GitHub Sponsors (https://github.com/sponsors/minianon)`,
     '',
   ]

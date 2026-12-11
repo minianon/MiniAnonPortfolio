@@ -31,7 +31,10 @@ export const blogs: BlogPost[] = [
     title: 'Best Free Link-in-Bio Platform in 2026',
     readTime: '3 min read',
     externalUrl: 'https://link.minianon.in/blog/best-free-link-in-bio-platform-2026'
-  },
+  }
+]
+
+export const interviewExperiences: BlogPost[] = [
   {
     id: 'eightfold-ai-internship',
     title: 'Inside Eightfold.ai’s Agentic AI Internship Hiring Process (2026)',
@@ -77,5 +80,5 @@ export const blogs: BlogPost[] = [
 ]
 
 export const getBlogById = (id: string): BlogPost | undefined => {
-  return blogs.find(blog => blog.id === id)
+  return blogs.find(blog => blog.id === id) ?? interviewExperiences.find(blog => blog.id === id)
 }

@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { stats } from '@/data/highlights'
 
 export const alt = 'Tushar Bhardwaj — Mini Anon | Software Engineer'
 export const size = { width: 1200, height: 630 }
@@ -24,9 +23,10 @@ export default async function OpengraphImage() {
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'space-between',
-          padding: '64px 72px',
-          background: 'radial-gradient(circle at 85% 0%, #1f2a44 0%, #111113 55%)',
+          justifyContent: 'center',
+          padding: '72px 80px',
+          gap: 58,
+          background: 'radial-gradient(circle at 90% 10%, #41232e 0%, #171417 60%)',
           color: '#fafafa',
           fontFamily: 'Hanken Grotesk',
         }}
@@ -45,7 +45,7 @@ export default async function OpengraphImage() {
               border: '1px solid rgba(255,255,255,0.12)',
             }}
           >
-            <div style={{ width: 10, height: 10, borderRadius: 999, background: '#10b981' }} />
+            <div style={{ width: 10, height: 10, borderRadius: 999, background: '#d18a9e' }} />
             Small steps, every day.
           </div>
         </div>
@@ -69,36 +69,6 @@ export default async function OpengraphImage() {
           </div>
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            borderRadius: 20,
-            border: '1px solid rgba(255,255,255,0.1)',
-            background: 'rgba(255,255,255,0.03)',
-          }}
-        >
-          {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              style={{
-                flex: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                padding: '22px 0',
-                borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.1)',
-              }}
-            >
-              <div style={{ display: 'flex', fontFamily: 'Instrument Serif', fontSize: 52, lineHeight: 1 }}>
-                {stat.value.toLocaleString('en-US')}
-                {stat.suffix}
-              </div>
-              <div style={{ display: 'flex', marginTop: 8, fontSize: 18, color: '#a1a1aa', textTransform: 'uppercase', letterSpacing: 2 }}>
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
     ),
     {

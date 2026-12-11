@@ -2,6 +2,15 @@ import { Project } from '@/types/project'
 
 export const projects: Project[] = [
   {
+    id: 'clackboard',
+    title: 'Clackboard',
+    description: 'Make any keyboard sound mechanical on Windows and Mac.',
+    longDescription: 'Clackboard plays real mechanical switch sounds as you type in any app. You can assign sounds to shortcuts and mute it automatically during calls or in selected apps.',
+    liveLink: 'https://clackboard.minianon.in/',
+    image: '/images/clackboard.png',
+    tags: ['Tauri', 'Rust', 'Windows', 'macOS'],
+  },
+  {
     "id": "revert",
     "title": "Revert",
     "description": "Community-first professional networking project.",
@@ -220,12 +229,12 @@ export const projects: Project[] = [
   }
 ];
 
-export const featuredProjectIds = ['revert', 'shortlistme', 'minilink', 'weaave', 'controllersync', 'minimock'] as const
+export const featuredProjectIds = ['revert', 'clackboard', 'shortlistme', 'minilink', 'weaave', 'controllersync', 'minimock'] as const
 
 export const projectGroups = [
   {"title":"AI & Automation","description":"Tools for AI workflows, automation and assisted writing.","ids":["weaave","autopress","recallai","lifeos"]},
   {"title":"Career & Professional Development","description":"Tools for networking, portfolios, hiring and interview practice.","ids":["revert","shortlistme","hirelens","pulseai-prep"]},
-  {"title":"Creator & Developer Tools","description":"Tools for creating, sharing and organizing work.","ids":["minilink","minimock","minivouch","launchhype","anonvault","canvas-editor"]},
+  {"title":"Creator & Developer Tools","description":"Tools for creating, sharing and organizing work.","ids":["clackboard","minilink","minimock","minivouch","launchhype","anonvault","canvas-editor"]},
   {"title":"Engineering & Experiments","description":"Systems engineering projects, prototypes and smaller experiments.","ids":["controllersync","spotlight","minirizz","anonbeats","maze-solver"]},
 ] as const
 
@@ -233,7 +242,7 @@ export const getProjectById = (id: string): Project | undefined => {
   return projects.find(project => project.id === id)
 }
 
-const showcaseIds = new Set<string>(['weaave', 'autopress', 'revert', 'shortlistme', 'hirelens', 'pulseai-prep', 'minilink', 'minimock', 'controllersync'])
+const showcaseIds = new Set<string>(['clackboard', 'weaave', 'autopress', 'revert', 'shortlistme', 'hirelens', 'pulseai-prep', 'minilink', 'minimock', 'controllersync'])
 
 export const getProjectSections = (availableProjects: Project[] = projects) => {
   const groupedProjects = projectGroups.map(group => ({

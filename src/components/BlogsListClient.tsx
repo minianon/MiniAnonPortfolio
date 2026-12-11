@@ -5,13 +5,16 @@ import FadeIn from '@/components/FadeIn'
 import DiagonalPattern from '@/components/DiagonalPattern'
 import PageNavigation from '@/components/Navigation'
 import { BlogPost } from '@/types/blog'
+import Link from 'next/link'
 import NeumorphButton from '@/components/NeumorphButton'
 
 interface BlogsListClientProps {
   blogs: BlogPost[]
+  section?: 'blog' | 'interviews'
 }
 
-export default function BlogsListClient({ blogs }: BlogsListClientProps) {
+export default function BlogsListClient({ blogs, section = 'blog' }: BlogsListClientProps) {
+  const isInterviews = section === 'interviews'
   return (
     <div className="min-h-screen transition-colors duration-300 relative" style={{ fontFamily: 'var(--font-hk-grotesk)' }}>
       <div className="relative mx-auto max-w-4xl min-h-screen">
@@ -28,11 +31,14 @@ export default function BlogsListClient({ blogs }: BlogsListClientProps) {
                       <PageNavigation />
                     </div>
                     <h1 className="text-2xl sm:text-3xl font-[family-name:var(--font-instrument-serif)] italic font-medium mb-4 text-neutral-900 dark:text-neutral-100 tracking-tight">
-                      Insights
+                      {isInterviews ? 'Interview Experiences' : 'Blog'}
                     </h1>
                     <p className="text-lg text-neutral-500 dark:text-neutral-400 tracking-wide">
-                      Learn From My Experience
+                      {isInterviews ? 'My interview rounds and hiring experiences.' : 'What I build and what I learn along the way.'}
                     </p>
+                    <Link href={isInterviews ? '/blogs' : '/interview-experiences'} className="text-sm underline underline-offset-4">
+                      {isInterviews ? 'Browse the blog' : 'Browse interview experiences'} →
+                    </Link>
                   </div>
                 </div>
               </FadeIn>

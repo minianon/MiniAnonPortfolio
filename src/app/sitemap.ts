@@ -5,7 +5,7 @@ import { portfolioPages } from '@/data/portfolioPages'
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = 'https://minianon.in'
   // Medium article mirrors canonicalize to the original, so they are intentionally omitted.
-  const pages = ['', '/projects', '/blogs', '/sponsors', ...Object.keys(portfolioPages).map(slug => '/' + slug)]
+  const pages = ['', '/projects', '/blogs', '/interview-experiences', '/sponsors', ...Object.keys(portfolioPages).map(slug => '/' + slug)]
   return [
     ...pages.map(path => ({ url: base + (path || '/') })),
     ...getAllProjects().map(project => ({
