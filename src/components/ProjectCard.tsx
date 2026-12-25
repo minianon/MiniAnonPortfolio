@@ -1,7 +1,7 @@
 'use client';
 
 import { Project } from '@/types/project'
-import { FaGithub} from "react-icons/fa6";
+import { FaGithub, FaYoutube } from "react-icons/fa6";
 import { FiArrowUpRight } from "react-icons/fi";
 import Link from "next/link";
 import Image from "next/image";
@@ -64,6 +64,30 @@ export const ProjectCard = ({ project, isDetailed = false, allProjects = [] }: P
                 </TooltipTrigger>
                 <TooltipContent>
                   View live site
+                </TooltipContent>
+              </Tooltip>
+            )}
+            {project.demoLink && (
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Link 
+                    href={project.demoLink} 
+                    target="_blank"
+                    aria-label="Watch demo on YouTube"
+                    rel="noopener noreferrer" 
+                    className="bg-neutral-200 border-2 border-black dark:bg-neutral-800 dark:border-neutral-500 p-1.5 rounded-full hover:opacity-70 touch-manipulation active:opacity-75"
+                    style={{ 
+                      WebkitTapHighlightColor: 'transparent',
+                      WebkitTouchCallout: 'none',
+                      WebkitUserSelect: 'none',
+                      userSelect: 'none'
+                    }}
+                  >
+                    <span className="flex items-center gap-1 px-1 text-xs"><FaYoutube className="size-3.5" aria-hidden="true" /> Demo</span>
+                  </Link>
+                </TooltipTrigger>
+                <TooltipContent>
+                  Watch demo on YouTube
                 </TooltipContent>
               </Tooltip>
             )}

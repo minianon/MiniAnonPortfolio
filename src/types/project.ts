@@ -5,6 +5,7 @@ export interface Project {
   longDescription?: string;
   image?: string;
   liveLink?: string;
+  demoLink?: string;
   githubLink?: string;
   tags: string[];
   date?: string;

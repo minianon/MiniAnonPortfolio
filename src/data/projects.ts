@@ -7,6 +7,7 @@ export const projects: Project[] = [
     description: 'Make any keyboard sound mechanical on Windows and Mac.',
     longDescription: 'Clackboard plays real mechanical switch sounds as you type in any app. You can assign sounds to shortcuts and mute it automatically during calls or in selected apps.',
     liveLink: 'https://clackboard.minianon.in/',
+    demoLink: 'https://www.youtube.com/watch?v=a2Zm6r2e60M',
     image: '/images/clackboard.png',
     tags: ['Tauri', 'Rust', 'Windows', 'macOS'],
   },
@@ -82,6 +83,7 @@ export const projects: Project[] = [
     "title": "Spotlight",
     "description": "Webinar streaming and audience engagement platform.",
     "longDescription": "A webinar platform prototype focused on live streaming, attendee calls to action and lead management. The public repository includes a product walkthrough.",
+    "demoLink": "https://www.youtube.com/watch?v=vm8MJT4ivkM",
     "githubLink": "https://github.com/minianon/Spotlight",
     "image": "/images/spotlight.png",
     "tags": [
@@ -124,8 +126,8 @@ export const projects: Project[] = [
     description: "Turn a resume into a shareable portfolio with visitor analytics.",
     longDescription: "Create and edit a shareable portfolio directly from a resume, with customizable themes and visitor analytics.",
     liveLink: "https://shortlistme.site",
-    githubLink: "https://github.com/minianon/ShortlistMe",
-    image: "/images/shortlistme.png",
+    demoLink: "https://www.youtube.com/watch?v=MfsYZDbfY50",
+    image: "/images/shortlistme-2026.png",
     tags: ["Next.js", "AI Parser", "TypeScript", "Tailwind CSS", "Analytics"]
   },
   {
@@ -144,6 +146,7 @@ export const projects: Project[] = [
     description: "Customizable link-in-bio pages with click analytics.",
     longDescription: "Create a customizable link-in-bio page with links, profile sections and click analytics.",
     liveLink: "https://link.minianon.in",
+    demoLink: "https://www.youtube.com/watch?v=VOSVsOchvnk",
     image: "/images/minilink-2026.png",
     tags: ["TypeScript", "Next.js", "Sleek UI", "Tailwind CSS"]
   },
@@ -183,6 +186,7 @@ export const projects: Project[] = [
     description: "AI-powered suggestions for better replies.",
     longDescription: "Generate contextual suggestions for messaging and conversation.",
     liveLink: "https://rizz.minianon.in",
+    demoLink: "https://www.youtube.com/shorts/6pRaVFQdmJk",
     githubLink: "https://github.com/minianon/minirizz",
     image: "/images/minirizz.jpg",
     tags: ["AI Chat", "React Native", "GPT API", "Mobile App"]
