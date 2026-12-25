@@ -35,7 +35,7 @@ function buildLlmsTxt() {
       `### ${group.title}`,
       '',
       ...group.projects.map(p => {
-        const links = [p.liveLink && `[live](${p.liveLink})`, p.githubLink && `[code](${p.githubLink})`].filter(Boolean).join(', ')
+        const links = [p.liveLink && `[live](${p.liveLink})`, p.demoLink && `[demo](${p.demoLink})`, p.githubLink && `[code](${p.githubLink})`].filter(Boolean).join(', ')
         return `- [${p.title}](${SITE}/projects/${p.id}): ${p.description}${links ? ` (${links})` : ''}`
       }),
       '',
